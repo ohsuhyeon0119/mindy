@@ -1,6 +1,6 @@
 <div align="center">
 
-# Mindy
+# <img src="ios/Mindy/Mindy/Assets.xcassets/MindyIcon.imageset/mindy.png" width="40" height="40" alt=""> Mindy
 
 An agent that helps you care for the people in your life.
 
