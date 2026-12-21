@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# 읽기 전용 커넥터 실행기. 모든 접근은 kakao_connector.py 를 거친다.
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec python3 "$HERE/kakao_connector.py" "$@"

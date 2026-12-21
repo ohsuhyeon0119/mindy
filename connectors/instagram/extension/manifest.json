@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Instagram Chat Downloader & DM Export",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "ig-dm-extractor@rohanbalkondekar.dev",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "version": "2.4.2",
+  "description": "Export one Instagram conversation to files created in your browser.",
+  "permissions": ["scripting", "storage"],
+  "host_permissions": ["https://www.instagram.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [{
+    "matches": ["https://www.instagram.com/*"],
+    "js": [
+      "content/parser.js",
+      "content/markdown.js",
+      "content/downloader.js",
+      "content/stats.js",
+      "content/extractor.js",
+      "content/html.js",
+      "content/content.js"
+    ],
+    "run_at": "document_idle"
+  }],
+  "web_accessible_resources": [{
+    "resources": ["template/chat_export.html", "template/chat_export.js"],
+    "matches": ["https://www.instagram.com/*"]
+  }],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

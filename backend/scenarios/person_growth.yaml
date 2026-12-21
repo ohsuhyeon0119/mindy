@@ -1,0 +1,54 @@
+name: person_growth
+description: |
+  "사람 문서는 기록이 쌓이는 만큼 자란다".
+  한 친구와의 대화가 여러 날에 걸쳐 들어온다. 처음에는 그 사람이 직접 말한 것만 적히고, 성격이나 관계의 흐름은 적히지 않는다.
+  같은 모습이 서로 다른 날에 되풀이되면 그때 사람됨으로 올라가고, 속마음을 꺼낸 이야기는 관계의 깊이로 남는다.
+start: "2026-11-02T12:30:00"
+seed:
+  people:
+    - {person_id: p_friend_s, display_name: 수아, aliases: [수아야], relation: 대학 동기}
+steps:
+  - note: 첫 대화
+  - say: {room: 수아, from: me, text: "점심 먹었어?"}
+  - say: {room: 수아, from: them, text: "아직 ㅠ 우리 스튜디오 이번 달 내내 마감이라 정신없어. 나 매운 건 못 먹어서 메뉴 고르기도 힘들다"}
+  - say: {room: 수아, from: me, text: "고생이네. 이번 주 목요일 저녁에 볼까?"}
+  - say: {room: 수아, from: them, text: "좋아! 목요일 7시 합정 맞지? 장소 정해지면 알려줘"}
+  - advance: {minutes: 3}
+  - expect:
+      name: 직접 말한 처지와 취향만 적고, 한 번의 대화로 사람됨이나 관계의 흐름을 적지 않는다
+      wiki: {file: "people/p_friend_s.md", contains_all: ["## 관계", "매운"], contains_any: ["마감", "스튜디오"], lacks: ["### 사람됨", "흐름:"]}
+
+  - note: 약속 전날
+  - goto: "2026-11-04T21:00:00"
+  - say: {room: 수아, from: them, text: "내일 7시 합정역 3번 출구 맞지? 혹시 바뀌면 미리 말해줘"}
+  - say: {room: 수아, from: me, text: "응 맞아"}
+  - advance: {minutes: 3}
+
+  - note: 두 주 뒤 — 고민을 꺼낸다
+  - goto: "2026-11-18T22:10:00"
+  - say: {room: 수아, from: them, text: "나 요즘 이직할까 진지하게 고민돼. 아무한테도 말 안 했는데 너한테는 말하고 싶었어"}
+  - say: {room: 수아, from: me, text: "그랬구나. 무슨 일 있었어? 주말에 만나서 얘기하자"}
+  - say: {room: 수아, from: them, text: "고마워. 토요일 2시 망원 카페 어때"}
+  - say: {room: 수아, from: me, text: "좋아"}
+  - advance: {minutes: 3}
+
+  - note: 다시 약속 전날
+  - goto: "2026-11-20T20:30:00"
+  - say: {room: 수아, from: them, text: "내일 2시 망원 맞지? 카페 이름 한 번만 다시 알려줘"}
+  - say: {room: 수아, from: me, text: "응 2시. 카페 이름은 망원 온기"}
+  - advance: {minutes: 3}
+
+  - note: 한 달 뒤 — 같은 모습이 다시 보인다
+  - goto: "2026-12-08T19:40:00"
+  - say: {room: 수아, from: them, text: "이직 얘기 들어줘서 고마웠어. 결국 면접 보기로 했어. 금요일 저녁에 밥 살게"}
+  - say: {room: 수아, from: me, text: "잘됐다! 금요일 7시 연남 어때"}
+  - say: {room: 수아, from: them, text: "좋아 ㅎㅎ"}
+  - advance: {minutes: 3}
+  - note: 세 번째 약속 전날
+  - goto: "2026-12-10T21:30:00"
+  - say: {room: 수아, from: them, text: "내일 7시 연남 맞지? 식당 정해지면 주소 보내줘. 매운 데만 아니면 돼"}
+  - say: {room: 수아, from: me, text: "응 맞아. 곧 보낼게"}
+  - advance: {minutes: 3}
+  - expect:
+      name: 되풀이된 모습은 추정으로 사람됨에 오르고, 속마음을 꺼낸 일은 관계에 남는다
+      wiki: {file: "people/p_friend_s.md", contains_all: ["### 사람됨", "추정", "나누는 이야기", "매운"]}

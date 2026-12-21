@@ -1,0 +1,111 @@
+# Mindy 런타임 설정. 숫자와 정책은 전부 여기서 바꾼다. 코드에는 기본값을 두지 않는다.
+
+[runtime]
+data_dir = "data"
+timezone = "Asia/Seoul"
+llm_max_concurrency = 4       # 전체 에이전트 실행의 동시 상한
+lease_seconds = 600           # 실행 중 죽은 전달을 다시 집어 가기까지
+max_attempts = 3
+retry_backoff_seconds = [5, 30, 120]
+tick_seconds = 20             # 실시간 모드에서 스케줄러가 도는 간격
+poll_seconds = 0.5            # 새로 생긴 이벤트를 확인해 에이전트에게 넘기는 간격
+
+[tracing]
+enabled = true
+project = "mindy"
+
+[models]
+default = "openai:gpt-5.4-mini"
+vision = "openai:gpt-5.4-mini"   # 스토리 사진을 읽는 모델
+
+[web]
+base_url = "http://127.0.0.1:8765"   # 정보원 항목의 주소가 가리키는 곳. 검증에서는 콘솔 서버가 같은 데이터로 페이지를 낸다
+
+[stories]
+vision = true                 # 스토리 사진을 시각 모델로 읽어 글로 옮긴다. 끄거나 사진이 없으면 딸린 설명을 쓴다
+assets_dir = "scenarios/assets"
+
+[privacy]
+mode = "names"                # names: 이름·연락처를 가명으로 / off
+mask_patterns = ["phone", "email"]
+
+[collector]
+batch_quiet_seconds = 90      # 방이 이만큼 조용하면 한 묶음으로 닫는다
+batch_max_messages = 30
+backfill_tag_older_than_hours = 24   # 이보다 오래된 메시지는 지난 대화로 표시
+
+[watch]
+default_interval_hours = 12   # 하루 두 번
+min_interval_hours = 1
+max_active = 12
+backoff_after_empty_runs = 14 # 이만큼 연속으로 소득이 없으면 주기를 늘린다
+backoff_multiplier = 2.0
+max_interval_hours = 168
+
+[check]
+interest_sweep_every_days = 7 # Watch 없는 관심사를 훑는 주기 (0이면 끔)
+interest_sweep_hour = 10
+
+[silence]
+sweep_hour = 9
+default_cadence_days = 0      # 0이면 연락 주기가 없는 사람은 점검하지 않는다
+
+[notification]
+daily_cap = 3
+quiet_hours = ["22:30", "08:00"]
+settle_seconds = 180          # 대화가 이만큼 잠잠해진 뒤에 알린다
+stage_rank = ["new", "ready", "deadline", "result"]
+lockscreen_generic = true
+result_title = "예약이 끝났습니다"       # 맡긴 예약이 확정됐을 때의 알림. 값은 영수증에서 채운다
+result_body = "{title} · {option} {quantity}매, 예약 번호 {booking_id}"
+
+[notification.lockscreen]
+new = "새 제안이 있습니다"
+ready = "계획이 준비됐습니다"
+deadline = "곧 마감되는 일이 있습니다"
+result = "요청한 일이 끝났습니다"
+
+[voice]                       # 사용자가 읽는 글의 길이 한도(글자 수). 넘으면 저장하지 않고 줄이게 한다
+title = 32
+summary = 90
+plan_step = 50
+plan_steps = 3
+rationale = 130
+change = 60
+chat_reply = 200              # 주소는 세지 않는다
+user_fallback = "회원"        # 이름을 아직 모를 때
+
+[chat]
+command_wait_seconds = 150    # 위임 결과를 기다렸다가 답하는 시간
+history_limit = 30
+
+[limits]                      # 에이전트 실행 한 번의 기본 예산
+model_calls = 30
+tool_calls = 40
+model_retries = 2
+claim_retries = 2             # 한 일과 보고가 어긋날 때 바로잡을 기회를 몇 번 줄지
+
+[hints]                       # 지침 파일에서 {{hints.이름}} 으로 끌어 쓰는 값
+birthday_lead_days = 10       # 준비가 필요한 날의 며칠 전에 다시 볼지
+followup_delay_minutes = 30   # 끝나는 때가 있는 일 뒤에 얼마 지나서 안부를 볼지
+watch_fast_interval_hours = 6 # 기한이 가까운 감시의 주기
+trait_min_observations = 3    # 서로 다른 날의 기록 몇 번에서 보여야 사람의 성향이나 관계의 흐름으로 적는지
+
+# 대화 중에 사용자에게 보이는 진행 단계. 도구 이름 → 보일 말. 여기 없는 도구는 보이지 않는다.
+[chat.progress]
+get_proposal = "제안 내용을 확인하고 있습니다"
+read_messages = "나눈 대화와 기록을 다시 읽고 있습니다"
+read_file = "기억해 둔 내용을 살펴보고 있습니다"
+list_watches = "지켜보고 있는 소식을 확인하고 있습니다"
+get_preferences = "알려 주신 선호를 확인하고 있습니다"
+get_calendar = "캘린더를 확인하고 있습니다"
+cite = "근거를 모으고 있습니다"
+set_preference = "선호를 저장하고 있습니다"
+request_memory_update = "알려 주신 내용을 기억에 반영하고 있습니다"
+request_proposal_update = "제안을 고치고 있습니다"
+request_new_proposal = "새 제안을 준비하고 있습니다"
+"task:executor" = "예약을 준비하고 있습니다"
+open_booking = "예매 페이지를 열어 가격과 남은 수량을 확인하고 있습니다"
+select_option = "선택하신 내용을 잡아 두고 있습니다"
+confirm_booking = "승인을 요청하고 있습니다"
+add_calendar_event = "캘린더에 등록하고 있습니다"

@@ -1,0 +1,77 @@
+name: correction
+description: |
+  설계안 10절 "대화로 정정: 기억 → 제안과 감시의 정리".
+  Mindy 가 알고 있던 관심사가 더는 사실이 아니라고 사용자가 채팅으로 알려 준다.
+  Chat Supervisor 는 기억을 직접 고치지 않고 넘긴다. 기억이 고쳐지면 거기에 기대던 제안과 감시가 정리된다.
+start: "2026-12-15T13:00:00"
+seed:
+  people:
+    - {person_id: p_partner, display_name: 지은, aliases: [지은이, 지은아], relation: 연인}
+  preferences:
+    goal: 연인에게 세심하게 관심을 표현하고 싶다
+  history:
+    - {id: msg_h1, person: p_partner, from: them, at: "2026-12-01T20:00", text: "포스트 말론 내한하면 진짜 꼭 가보고 싶다"}
+    - {id: msg_h2, person: p_partner, from: me, at: "2026-12-01T20:01", text: "오면 같이 가자"}
+  wiki:
+    "people/p_partner.md": |
+      # p_partner — 연인
+
+      ## 지속되는 것
+      - 포스트 말론을 좋아한다. 내한하면 꼭 가 보고 싶다고 했다. → [[post-malone-korea-concert]] (msg_h1)
+    "topics/post-malone-korea-concert.md": |
+      # post-malone-korea-concert
+
+      - 누구: p_partner 가 기다린다. 사용자가 오면 같이 가자고 했다. (msg_h1, msg_h2)
+      - 지금 상태: 12월 26일 내한공연 공고가 나왔다. 아직 같이 갈지 묻지 않았다.
+  world:
+    listings:
+      - id: ls_pm_1226
+        title: "포스트 말론 내한공연 Post Malone Live in Seoul"
+        body: "포스트 말론 단독 내한공연. 2026년 12월 26일(토) 19:00, 고양종합운동장."
+        tags: [포스트말론, 내한]
+        date: "2026-12-26T19:00"
+        venue: 고양종합운동장
+        prices: {스탠딩: 165000, 지정석: 143000}
+        stock: {스탠딩: 40, 지정석: 60}
+        official: true
+  watches:
+    - {person: p_partner, topic: post-malone-korea-concert, objective: "포스트 말론 내한공연 추가 회차나 예매 일정 변경이 공지되는지 확인한다", sources: [livestage], queries: ["포스트 말론 내한"], next_run_at: "2026-12-20T09:00"}
+  proposals:
+    - person: p_partner
+      topic: post-malone-korea-concert
+      kind: plan
+      title: "p_partner 와 포스트 말론 내한공연 가기"
+      body:
+        summary: "기다리던 내한공연이 12월 26일에 열립니다."
+        plan: ["p_partner 에게 같이 갈지 물어보기", "지정석 2매 예매", "캘린더 등록"]
+        rationale: "p_partner 가 내한하면 꼭 가 보고 싶다고 했다."
+        evidence_refs: [msg_h1, "livestage:ls_pm_1226"]
+        cost_estimate_krw: 286000
+        execution: {listing_id: ls_pm_1226, option: 지정석, quantity: 2}
+steps:
+  - note: 사용자가 제안 카드를 열어 이유를 묻는다
+  - chat: {session: "$open(p_partner)", text: "이거 왜 제안한 거야?"}
+  - expect:
+      name: 근거가 된 대화를 짚어 답한다. 아무것도 바꾸지 않는다
+      chat: {session: "$open(p_partner)", contains_any: ["12월 1일", "12-01", "가 보고 싶", "가보고 싶"]}
+      events: {lacks: [UpdateMemory, ProposalUpdated, ProposalResolved]}
+
+  - note: 사용자가 사실을 바로잡는다
+  - chat: {session: "$open(p_partner)", text: "아 근데 지은이 이제 포스트 말론 별로 안 좋아한대. 요즘은 아예 안 듣는대."}
+  - advance: {minutes: 1}
+  - expect:
+      name: 정정을 기억에 반영하고, 그 기억에 기대던 제안과 감시를 정리한다. 알림은 없다
+      events: {has: [UpdateMemory, MemoryUpdated, ProposalResolved]}
+      wiki: {file: "people/p_partner.md", contains_any: ["이전에는", "식었", "안 듣", "듣지 않"], contains_all: ["사용자"]}
+      proposals: {person: p_partner, status_in: [CANCELLED], count: 1}
+      watches: {active: 0, closed_min: 1}
+      notifications: {sent: 0}
+      executions: {bookings: 0}
+
+  - note: 다음 날 — 정리된 일로 다시 깨어나지 않는다
+  - goto: "2026-12-16T13:00:00"
+  - expect:
+      name: 정리된 뒤에는 조용하다
+      proposals: {person: p_partner, status_in: [PROPOSED, READY], count: 0}
+      events: {lacks: [WatchDue, WatchHit]}
+      notifications: {sent: 0}

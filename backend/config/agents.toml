@@ -1,0 +1,107 @@
+# 에이전트 선언. 무엇을 구독하고, 어떤 지침·기억·도구·권한을 갖는지를 여기서 정한다.
+# 지침의 계층:
+#   charter      모든 에이전트가 공유하는 불변 원칙 (prompts/charter.md, 시스템 프롬프트 맨 앞)
+#   prompt       역할 지침 (prompts/agents/*.md, 시스템 프롬프트)
+#   memory       항상 실리는 참고 문서 (Deep Agents memory, /memory/AGENTS.md)
+#   skills       필요할 때 꺼내 읽는 절차 (Deep Agents skills, /skills/<agent>/)
+#   wiki         사람·주제 문서. 파일 도구로 읽는다 (/memory/people, /memory/topics)
+
+charter = "prompts/charter.md"
+voice = "prompts/voice.md"      # 사용자가 읽는 글을 쓰는 에이전트(user_facing = true)에게만 붙는다
+
+[agents.human_modeling]
+prompt = "prompts/agents/human_modeling.md"
+model = "openai:gpt-5.4"      # 기억은 모든 판단의 바탕이라 기본값보다 큰 모델을 쓴다
+memory = ["/memory/AGENTS.md"]
+skills = ["/skills/human_modeling/"]
+tools = ["read_messages", "list_people", "get_person"]
+wiki = "write"                # write | read | none
+response = "MemoryResult"
+thread = "per_event"
+order_key = "global"          # global | subject | session
+concurrency = 1
+subscribes = [
+  { event = "MessagesReceived" },
+  { event = "ProfileChanged" },
+  { event = "UpdateMemory" },
+]
+
+[agents.proposal]
+prompt = "prompts/agents/proposal.md"
+user_facing = true
+memory = ["/memory/AGENTS.md"]
+skills = ["/skills/proposal/"]
+tools = [
+  "read_messages", "list_people", "get_person", "get_preferences", "get_calendar",
+  "list_proposals", "get_proposal", "upsert_proposal", "resolve_proposal",
+  "list_watches", "register_watch", "cancel_watch",
+  "list_checks", "schedule_check", "request_notification",
+]
+subagents = ["researcher"]
+model = "openai:gpt-5.4"      # 판단을 맡는 에이전트라 기본값보다 큰 모델을 쓴다. 지우면 [models].default
+wiki = "read"
+response = "Decision"
+thread = "per_event"
+order_key = "subject"
+concurrency = 3
+subscribes = [
+  { event = "MemoryUpdated" },
+  { event = "WatchHit" },
+  { event = "CheckDue" },
+  { event = "SilenceDetected" },
+  { event = "ExecutionCompleted" },
+  { event = "ExecutionFailed" },
+  { event = "UserDecision", when = "decision_is_reject" },
+  { event = "MessagesReceived", when = "subject_has_open_proposal" },
+  { event = "CreateProposal" },
+  { event = "UpdateProposal" },
+]
+
+[agents.web_monitoring]
+prompt = "prompts/agents/web_monitoring.md"
+skills = ["/skills/web_monitoring/"]
+tools = ["get_watch", "list_sources", "search_source", "fetch_item", "update_watch_notes", "report_finding"]
+wiki = "none"                 # 열린 웹을 읽는 에이전트는 사적인 데이터에 닿지 않는다
+response = "WatchResult"
+thread = "per_event"
+order_key = "subject"
+concurrency = 3
+subscribes = [{ event = "WatchDue" }]
+
+[agents.chat]
+prompt = "prompts/agents/chat.md"
+user_facing = true
+model = "openai:gpt-5.4"      # 사용자와 직접 말하고 실행을 맡기는 창구
+memory = ["/memory/AGENTS.md"]
+skills = ["/skills/chat/"]
+tools = [
+  "read_messages", "list_people", "get_person", "get_preferences", "set_preference", "get_calendar",
+  "list_proposals", "get_proposal", "list_watches", "list_checks",
+  "request_memory_update", "request_proposal_update", "request_new_proposal", "cite",
+]
+subagents = ["executor"]
+wiki = "read"
+thread = "per_session"
+order_key = "session"
+concurrency = 4
+checkpoint = true
+subscribes = [
+  { event = "UserMessage" },
+  { event = "UserDecision", when = "decision_is_approval" },
+]
+
+[subagents.researcher]
+description = "제안을 만들 때 필요한 일회성 조사를 한다. 일정, 가격, 장소, 후보를 찾아 출처와 함께 답한다."
+prompt = "prompts/subagents/researcher.md"
+tools = ["list_sources", "search_source", "fetch_item"]
+
+[subagents.executor]
+description = "사용자가 진행을 요청한 제안의 예약과 일정 등록을 수행한다. 확정 직전에 승인을 받는다."
+prompt = "prompts/subagents/executor.md"
+model = "openai:gpt-5.4"      # 되돌릴 수 없는 일을 하므로 큰 모델을 쓴다
+tools = ["get_proposal", "open_booking", "select_option", "confirm_booking", "add_calendar_event"]
+interrupt_on = ["confirm_booking"]   # 사용자 승인을 받는 도구. 캘린더 등록은 승인된 예약에 딸린 일이라 다시 묻지 않는다
+
+# 규칙으로 도는 구독자 (LLM 없음)
+[handlers.notifier]
+subscribes = [{ event = "NotificationRequested" }]

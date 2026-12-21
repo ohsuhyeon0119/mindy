@@ -1,0 +1,22 @@
+# Keys, connector settings, and personal data
+.env
+.env.*
+!.env.example
+backend/config/adapters.local.toml
+backend/data/
+connectors/kakao/home/
+connectors/instagram/home/
+
+# Environments, browser packages, and build output
+.venv/
+**/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+**/node_modules/
+**/build/
+**/dist/
+**/xcuserdata/
+**/DerivedData/
+connectors/kakao/vendor/

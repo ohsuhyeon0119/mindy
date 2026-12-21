@@ -1,0 +1,47 @@
+# Copy to config/adapters.local.toml, fill in your own paths and explicit
+# one-to-one mappings, then set MINDY_USE_LOCAL_ADAPTERS=1. Do not commit it.
+# The submitted default config remains entirely mock-based.
+[adapters]
+message_sources = ["queue", "stories"]
+# Add "kakao" and/or "instagram" only after filling their mappings.
+
+[external_inputs.kakao]
+directory = "/ABSOLUTE/PATH/TO/connectors/kakao/home/data"
+self_senders = ["(나)", "나"]
+# Optional: explicitly enable periodic reads through the guarded connector.
+# refresh_command = "/ABSOLUTE/PATH/TO/connectors/kakao/kakao"
+# refresh_interval_seconds = 120
+# refresh_timeout_seconds = 60
+[external_inputs.kakao.rooms]
+# connector room alias = person ID defined in [people.<id>]
+# example_friend = "p_friend"
+
+[external_inputs.instagram]
+directory = "/ABSOLUTE/PATH/TO/connectors/instagram/home"
+[external_inputs.instagram.dm_threads]
+# "123456789" = "p_friend"
+[external_inputs.instagram.story_users]
+# friend_username = "p_friend"
+
+# The real-mode server registers these explicitly selected people on startup.
+# [people.p_friend]
+# display_name = "친구 이름"
+# relation = "친구"
+
+# A read-only, opt-in browser source. Configure a site whose search is a GET
+# and set its actual search and result selectors before using it.
+# [sources.real_web]
+# adapter = "browser"
+# kind = "search"
+# collection = ""
+# description = "사용자가 허용한 공개 웹 정보원"
+# label = "공개 웹 정보원"
+# search_url = "https://example.com/search?q={query}"
+# allowed_origins = ["https://example.com"]
+# result_selector = "a[href]"
+# For an interactive search form instead of a {query} URL, uncomment both:
+# search_url = "https://example.com/"
+# search_input_selector = "input[name=q]"
+# search_submit_selector = "button[type=submit]"
+# Browser binary can be installed with: uv run playwright install chromium
+# browser_executable = "/absolute/path/to/chromium"

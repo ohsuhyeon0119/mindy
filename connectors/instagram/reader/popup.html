@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>Thoughtful Instagram Reader</title>
+  <style>
+    body { width: 280px; margin: 0; padding: 14px; font: 13px/1.5 -apple-system, BlinkMacSystemFont, sans-serif; color: #262626; }
+    h1 { font-size: 14px; margin: 0 0 8px; }
+    #status { color: #555; white-space: pre-line; margin-bottom: 10px; min-height: 40px; }
+    button { width: 100%; padding: 8px; border: 1px solid #dbdbdb; border-radius: 6px; background: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+    button:disabled { opacity: 0.5; cursor: default; }
+    p { color: #8e8e8e; font-size: 12px; margin: 10px 0 0; }
+  </style>
+</head>
+<body>
+  <h1>읽은 대화·스토리 동기화</h1>
+  <div id="status">아직 동기화한 적 없음</div>
+  <button id="sync">지금 동기화</button>
+  <p>읽기 전용. 안 읽은 대화와 다 안 본 스토리는 건너뜁니다.</p>
+  <script src="popup.js"></script>
+</body>
+</html>

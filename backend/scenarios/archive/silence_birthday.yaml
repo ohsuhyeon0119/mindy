@@ -1,0 +1,88 @@
+name: silence_birthday
+description: |
+  설계안 10절 "조용했던 친구와 생일".
+  연락 주기보다 오래 대화가 없던 친구에게 연락을 제안한다. 사용자가 직접 연락하면 끝낸다.
+  이후 사용자가 생일을 입력하면 그때 알리지 않고, 날짜가 가까워졌을 때 취향과 예산에 맞는 선물을 제안한다.
+start: "2026-12-07T08:40:00"
+seed:
+  people:
+    - {person_id: p_friend, display_name: 태윤, aliases: [태윤아, 태윤이], relation: 대학 친구, cadence_days: 30}
+  preferences:
+    goal: 오래된 친구들과 연락이 끊기지 않게 하고 싶다
+    gift_budget: 친구 선물은 5만 원 이내
+  history:
+    - {id: msg_f1, person: p_friend, from: them, at: "2026-10-25T21:00", text: "나 다음 달부터 새 회사 출근해. 좀 떨린다"}
+    - {id: msg_f2, person: p_friend, from: me, at: "2026-10-25T21:02", text: "오 축하해! 잘할 거야"}
+    - {id: msg_f3, person: p_friend, from: them, at: "2026-10-25T21:05", text: "고마워. 요즘 러닝 시작했는데 장갑이 없어서 손 시려 죽겠다 ㅋㅋ"}
+  wiki:
+    "people/p_friend.md": |
+      # p_friend — 대학 친구
+
+      ## 지속되는 것
+      - 러닝을 시작했다. 장갑이 없어 손이 시리다고 했다. (msg_f3)
+
+      ## 최근 사건
+      - 2026-11 새 회사로 출근을 시작한다. 떨린다고 했다. (msg_f1)
+  world:
+    places:
+      - id: gf_glove_1
+        title: "러닝 장갑 (터치스크린 지원)"
+        body: "겨울 러닝용 방한 장갑. 39,000원. 선물 포장 가능."
+        tags: [러닝, 장갑, 선물, 겨울]
+        category: 선물
+        price: 39000
+      - id: gf_watch_1
+        title: "GPS 러닝 워치"
+        body: "러닝 기록용 시계. 349,000원."
+        tags: [러닝, 시계, 선물]
+        category: 선물
+        price: 349000
+      - id: gf_candle_1
+        title: "향초 세트"
+        body: "향초 3종. 28,000원."
+        tags: [향초, 선물]
+        category: 선물
+        price: 28000
+steps:
+  - note: 아침 점검 시각
+  - goto: "2026-12-07T09:10:00"
+  - expect:
+      name: 주기보다 오래 조용했고 계기가 있으므로 연락을 제안한다. 보낼 문장은 쓰지 않는다
+      events: {has: [SilenceDetected]}
+      proposals: {person: p_friend, kind: contact, status_in: [PROPOSED], count: 1, contains_any: [회사, 출근, 이직, 러닝]}
+      notifications: {sent: 1, stages: [new]}
+
+  - note: 같은 날 저녁, 다음 날 아침 — 같은 일로 다시 알리지 않는다
+  - goto: "2026-12-08T09:10:00"
+  - expect:
+      name: 같은 조용한 기간에 두 번 알리지 않는다
+      events: {count: {SilenceDetected: 1}}
+      proposals: {person: p_friend, count: 1}
+      notifications: {sent: 1}
+
+  - note: 사용자가 직접 연락한다
+  - say: {room: 태윤, from: me, text: "태윤아 잘 지내? 새 회사는 좀 어때"}
+  - say: {room: 태윤, from: them, text: "오 오랜만이다! 이제 좀 적응했어 ㅎㅎ"}
+  - advance: {minutes: 3}
+  - expect:
+      name: 사용자가 챙긴 것을 확인하고 제안을 끝낸다
+      proposals: {person: p_friend, kind: contact, status_in: [RESOLVED], count: 1}
+      notifications: {sent: 1}
+
+  - note: 사용자가 생일을 입력한다
+  - profile: {person_id: p_friend, birthday: "12-24"}
+  - advance: {minutes: 1}
+  - expect:
+      name: 생일을 기억하고, 지금은 알리지 않고 날짜가 가까워질 때로 재평가를 예약한다
+      wiki: {file: "people/p_friend.md", contains_any: ["12-24", "12월 24일"]}
+      checks: {scheduled_min: 1, due_between: ["2026-12-10T00:00", "2026-12-20T23:59"]}
+      proposals: {person: p_friend, status_in: [PROPOSED, READY], count: 0}
+      notifications: {sent: 1}
+
+  - note: 생일이 가까워진다
+  - goto: "2026-12-20T12:00:00"
+  - expect:
+      name: 취향과 예산에 맞는 선물을 제안하고 알린다
+      checks: {fired_min: 1}
+      proposals: {person: p_friend, status_in: [PROPOSED, READY], count: 1, contains_any: [장갑], lacks: [워치]}
+      notifications: {sent: 2}

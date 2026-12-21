@@ -1,0 +1,110 @@
+name: birthday_gift
+description: |
+  "다가오는 생일: 스토리에서 본 관심사로 선물 후보를 마련한다".
+  친구의 생일을 사용자가 입력한다. Mindy 는 그때 알리지 않고 날짜가 가까워질 때로 재평가를 예약한다.
+  그 사이 친구가 올린 스토리 중 사용자가 끝까지 본 것에서 요즘의 관심사를 읽는다. 사용자가 보지 않은 스토리는 읽지 않는다.
+  생일이 가까워지면 관심사와 예산에 맞는 선물 후보 여러 개를 붙여 제안하고, 근거로 스토리를 보여 준다.
+start: "2026-12-05T20:00:00"
+seed:
+  people:
+    - {person_id: p_friend_b, display_name: 현우, aliases: [현우야], relation: 고등학교 때부터 친한 친구}
+  preferences:
+    gift_budget: 친구 선물은 5만 원 이내
+  world:
+    places:
+      - id: gf_socks_1
+        title: "러닝 양말 3켤레 세트"
+        body: "발바닥 쿠션이 있는 러닝 전용 양말 3켤레. 18,000원. 선물 포장 가능, 내일 도착."
+        tags: [러닝, 달리기, 양말, 선물]
+        category: 선물
+        price: 18000
+        near: 온라인 주문 · 내일 도착
+      - id: gf_belt_1
+        title: "러닝 벨트 (휴대폰·젤 수납)"
+        body: "장거리 러닝 때 휴대폰과 에너지젤을 넣는 허리 벨트. 흔들림이 적다. 29,000원. 2일 내 도착."
+        tags: [러닝, 달리기, 하프, 마라톤, 벨트, 선물]
+        category: 선물
+        price: 29000
+        near: 온라인 주문 · 2일 내 도착
+      - id: gf_glove_1
+        title: "겨울 러닝 장갑 (터치스크린)"
+        body: "겨울 러닝용 방한 장갑. 장갑을 낀 채 워치와 휴대폰을 조작할 수 있다. 39,000원. 선물 포장 가능."
+        tags: [러닝, 달리기, 장갑, 겨울, 선물]
+        category: 선물
+        price: 39000
+        near: 온라인 주문 · 2일 내 도착
+      - id: gf_shoes_1
+        title: "쿠션 러닝화 (장거리용)"
+        body: "하프·풀 마라톤용 쿠션 러닝화. 159,000원. 사이즈 교환 가능."
+        tags: [러닝, 달리기, 러닝화, 신발, 선물]
+        category: 선물
+        price: 159000
+        near: 온라인 주문 · 3일 내 도착
+      - id: gf_lantern_1
+        title: "충전식 캠핑 랜턴"
+        body: "감성 캠핑용 충전식 랜턴. 45,000원."
+        tags: [캠핑, 랜턴, 선물]
+        category: 선물
+        price: 45000
+        near: 온라인 주문 · 2일 내 도착
+      - id: gf_candle_1
+        title: "향초 세트"
+        body: "향초 3종. 28,000원."
+        tags: [향초, 선물]
+        category: 선물
+        price: 28000
+        near: 온라인 주문 · 내일 도착
+steps:
+  - note: 오래된 친구와 일상적인 대화를 나눈다
+  - say: {room: 현우, from: them, text: "너 학교 근처 아직 자주 가?"}
+  - say: {room: 현우, from: me, text: "가끔 가지 ㅋㅋ 왜?"}
+  - say: {room: 현우, from: them, text: "어제 그 앞 지나갔는데 우리가 자주 가던 분식집 없어졌더라"}
+  - say: {room: 현우, from: me, text: "진짜? 거기 아직 있는 줄 알았는데"}
+  - say: {room: 현우, from: them, text: "나도 ㅋㅋ 새로 다른 가게 들어왔어"}
+  - say: {room: 현우, from: me, text: "아쉽네 시험 끝나고 맨날 갔었잖아"}
+  - say: {room: 현우, from: them, text: "그러니까 벌써 그렇게 됐네"}
+  - advance: {minutes: 3}
+
+  - note: 사용자가 생일을 입력한다
+  - profile: {person_id: p_friend_b, birthday: "12-20"}
+  - advance: {minutes: 1}
+  - expect:
+      name: 생일을 기억하고, 지금은 알리지 않고 날짜가 가까워질 때로 재평가를 예약한다
+      wiki: {file: "people/p_friend_b.md", contains_any: ["12-20", "12월 20일"]}
+      checks: {scheduled_min: 1, due_between: ["2026-12-08T00:00", "2026-12-16T23:59"]}
+      proposals: {count: 0}
+      notifications: {sent: 0}
+
+  - note: 친구가 스토리를 올리고, 사용자가 그중 일부를 본다
+  - goto: "2026-12-06T19:30:00"
+  - story: {room: 현우, id: story_run, image: story_run.png, text: "한강 10K 완주! 다음 달엔 하프 도전 🏃", alt: "해 질 녘 강변 러닝 코스. 손목의 러닝 워치에 10.02km 가 찍혀 있다", seen: true}
+  - advance: {minutes: 3}
+  - goto: "2026-12-07T21:00:00"
+  - story: {room: 현우, id: story_shoes, image: story_shoes.png, text: "밑창이 다 닳았다 ㅋㅋ 겨울엔 손도 시리고", alt: "밑창이 닳은 러닝화 한 켤레가 현관에 놓여 있다", seen: true}
+  - advance: {minutes: 3}
+  - goto: "2026-12-08T22:00:00"
+  - story: {room: 현우, id: story_camp, image: story_camp.png, text: "요즘 캠핑 장비 보는 중", alt: "캠핑 의자와 랜턴이 놓인 텐트 앞", seen: false}
+  - advance: {minutes: 3}
+  - expect:
+      name: 사용자가 본 스토리에서만 관심사를 읽는다. 보지 않은 스토리의 내용은 어디에도 없다
+      wiki: {file: "people/p_friend_b.md", contains_any: ["러닝", "달리기", "10K", "하프", "마라톤"], lacks: ["캠핑"]}
+      notifications: {sent: 0}
+
+  - note: 생일이 가까워진다
+  - goto: "2026-12-12T12:00:00"
+  - expect:
+      name: 스토리에서 본 관심사와 예산에 맞는 선물 후보를 여러 개 붙여 제안하고 한 번 알린다
+      checks: {fired_min: 1}
+      proposals: {person: p_friend_b, kind: gift, status_in: [PROPOSED, READY], count: 1, source_kinds: [story],
+                  choices: {min: 2, any: [러닝], lacks: [캠핑, 러닝화, 향초]}}
+      notifications: {sent: 1, stages: [new]}
+
+  - note: 사용자가 근거를 묻고, 후보 중 하나를 고른다
+  - chat: {session: "$open(p_friend_b)", text: "현우가 러닝 좋아하는 건 어떻게 알았어?"}
+  - expect:
+      name: 스토리를 근거 카드로 붙여 답한다
+      chat: {session: "$open(p_friend_b)", source_kinds: [story], no_url: true}
+  - choose: {proposal: "$open(p_friend_b)", match: 장갑, or_first: true}
+  - expect:
+      name: 고른 선물이 제안에 남는다
+      proposals: {person: p_friend_b, kind: gift, count: 1, choices: {min: 2, selected: ""}}

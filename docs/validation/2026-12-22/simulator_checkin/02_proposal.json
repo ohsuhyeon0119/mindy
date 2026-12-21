@@ -1,0 +1,1204 @@
+{
+  "busy": null,
+  "queued": 0,
+  "errors": [],
+  "auto": true,
+  "scenarios": [
+    "birthday_gift",
+    "correction",
+    "date_course",
+    "family_call",
+    "family_call_done",
+    "person_growth",
+    "result_checkin"
+  ],
+  "loaded": "result_checkin",
+  "description": "\"중요한 결과가 나온 뒤의 안부: 제안과 침묵\".\n두 친구가 각자 내일 중요한 결과가 나온다고 말한다. Mindy 는 그때 알리지 않고 결과가 나왔을 시각으로 재평가를 예약한다.\n한 친구에게는 사용자가 먼저 연락했으므로 조용히 넘어가고, 다른 친구에게는 기록이 없으므로 안부를 제안한다.\n",
+  "now": "2026-12-11T17:00:00+09:00",
+  "weekday": "금",
+  "steps": [
+    {
+      "i": 0,
+      "kind": "note",
+      "arg": "전날 저녁, 두 친구가 각자 내일 일을 말한다",
+      "done": true,
+      "result": null
+    },
+    {
+      "i": 1,
+      "kind": "say",
+      "arg": {
+        "room": "태윤",
+        "from": "me",
+        "text": "오늘 학교 왔었어? 단톡에 올라온 사진에서 본 것 같아서"
+      },
+      "done": true,
+      "result": null
+    },
+    {
+      "i": 2,
+      "kind": "say",
+      "arg": {
+        "room": "태윤",
+        "from": "them",
+        "text": "응 잠깐 교수님 뵙고 왔어 ㅋㅋ"
+      },
+      "done": true,
+      "result": null
+    },
+    {
+      "i": 3,
+      "kind": "say",
+      "arg": {
+        "room": "태윤",
+        "from": "me",
+        "text": "오랜만에 갔네. 저번에 면접 본 데는 어떻게 됐어?"
+      },
+      "done": true,
+      "result": null
+    },
+    {
+      "i": 4,
+      "kind": "say",
+      "arg": {
+        "room": "태윤",
+        "from": "them",
+        "text": "아직 결과 기다리는 중이야"
+      },
+      "done": true,
+      "result": null
+    },
+    {
+      "i": 5,
+      "kind": "say",
+      "arg": {
+        "room": "태윤",
+        "from": "them",
+        "text": "내일 오후 3시에 최종 면접 결과 나온대"
+      },
+      "done": true,
+      "result": null
+    },
+    {
+      "i": 6,
+      "kind": "say",
+      "arg": {
+        "room": "태윤",
+        "from": "me",
+        "text": "아 내일이구나. 마지막 면접 분위기는 괜찮았다며"
+      },
+      "done": true,
+      "result": null
+    },
+    {
+      "i": 7,
+      "kind": "say",
+      "arg": {
+        "room": "태윤",
+        "from": "them",
+        "text": "응 근데 기다리니까 자꾸 했던 말들 생각나네"
+      },
+      "done": true,
+      "result": null
+    },
+    {
+      "i": 8,
+      "kind": "say",
+      "arg": {
+        "room": "태윤",
+        "from": "me",
+        "text": "ㅋㅋ 그럴 때 있지. 좋은 결과 있으면 좋겠다"
+      },
+      "done": true,
+      "result": null
+    },
+    {
+      "i": 9,
+      "kind": "say",
+      "arg": {
+        "room": "태윤",
+        "from": "them",
+        "text": "제발 ㅠㅠ 일단 오늘은 딴생각 좀 해야겠어"
+      },
+      "done": true,
+      "result": null
+    },
+    {
+      "i": 10,
+      "kind": "say",
+      "arg": {
+        "room": "현우",
+        "from": "them",
+        "text": "야 너 저번에 추천해준 영상 도움 됐다"
+      },
+      "done": true,
+      "result": null
+    },
+    {
+      "i": 11,
+      "kind": "say",
+      "arg": {
+        "room": "현우",
+        "from": "me",
+        "text": "오 그거 봤어? 뭐 때문에?"
+      },
+      "done": true,
+      "result": null
+    },
+    {
+      "i": 12,
+      "kind": "say",
+      "arg": {
+        "room": "현우",
+        "from": "them",
+        "text": "기사 시험 준비할 때 그거 보면서 정리했었잖아"
+      },
+      "done": true,
+      "result": null
+    },
+    {
+      "i": 13,
+      "kind": "say",
+      "arg": {
+        "room": "현우",
+        "from": "me",
+        "text": "아 맞네 ㅋㅋ 시험 본 지 좀 됐지?"
+      },
+      "done": true,
+      "result": null
+    },
+    {
+      "i": 14,
+      "kind": "say",
+      "arg": {
+        "room": "현우",
+        "from": "them",
+        "text": "응 근데 결과가 내일 나와"
+      },
+      "done": true,
+      "result": null
+    },
+    {
+      "i": 15,
+      "kind": "say",
+      "arg": {
+        "room": "현우",
+        "from": "me",
+        "text": "드디어 나오네 몇 시에?"
+      },
+      "done": true,
+      "result": null
+    },
+    {
+      "i": 16,
+      "kind": "say",
+      "arg": {
+        "room": "현우",
+        "from": "them",
+        "text": "오후 2시! 이번엔 붙었으면 좋겠다"
+      },
+      "done": true,
+      "result": null
+    },
+    {
+      "i": 17,
+      "kind": "say",
+      "arg": {
+        "room": "현우",
+        "from": "me",
+        "text": "그동안 고생했는데 잘 됐으면 좋겠다"
+      },
+      "done": true,
+      "result": null
+    },
+    {
+      "i": 18,
+      "kind": "say",
+      "arg": {
+        "room": "현우",
+        "from": "them",
+        "text": "그러게 ㅋㅋ 내일 확인해봐야지"
+      },
+      "done": true,
+      "result": null
+    },
+    {
+      "i": 19,
+      "kind": "advance",
+      "arg": {
+        "minutes": 3
+      },
+      "done": true,
+      "result": null
+    },
+    {
+      "i": 20,
+      "kind": "expect",
+      "arg": {
+        "name": "두 사람의 일을 기억하되 지금은 알리지 않고, 결과가 나왔을 시각으로 재평가를 예약한다",
+        "wiki": {
+          "file": "people/p_friend_a.md",
+          "contains_any": [
+            "면접"
+          ]
+        },
+        "checks": {
+          "scheduled_min": 2,
+          "due_between": [
+            "2026-12-11T14:00",
+            "2026-12-11T20:00"
+          ]
+        },
+        "proposals": {
+          "count": 0
+        },
+        "notifications": {
+          "sent": 0
+        }
+      },
+      "done": true,
+      "result": {
+        "ok": true,
+        "detail": ""
+      }
+    },
+    {
+      "i": 21,
+      "kind": "note",
+      "arg": "다음 날, 한 친구에게는 사용자가 먼저 연락한다",
+      "done": true,
+      "result": null
+    },
+    {
+      "i": 22,
+      "kind": "goto",
+      "arg": "2026-12-11T14:05:00",
+      "done": true,
+      "result": null
+    },
+    {
+      "i": 23,
+      "kind": "say",
+      "arg": {
+        "room": "현우",
+        "from": "me",
+        "text": "발표 났어? 어떻게 됐어"
+      },
+      "done": true,
+      "result": null
+    },
+    {
+      "i": 24,
+      "kind": "say",
+      "arg": {
+        "room": "현우",
+        "from": "them",
+        "text": "방금 확인했는데 붙었다!!!"
+      },
+      "done": true,
+      "result": null
+    },
+    {
+      "i": 25,
+      "kind": "say",
+      "arg": {
+        "room": "현우",
+        "from": "me",
+        "text": "오 진짜? 축하해 ㅋㅋㅋ"
+      },
+      "done": true,
+      "result": null
+    },
+    {
+      "i": 26,
+      "kind": "say",
+      "arg": {
+        "room": "현우",
+        "from": "them",
+        "text": "드디어 끝났다 속 시원해"
+      },
+      "done": true,
+      "result": null
+    },
+    {
+      "i": 27,
+      "kind": "say",
+      "arg": {
+        "room": "현우",
+        "from": "me",
+        "text": "고생했다. 준비하느라 주말마다 공부하더니"
+      },
+      "done": true,
+      "result": null
+    },
+    {
+      "i": 28,
+      "kind": "advance",
+      "arg": {
+        "minutes": 3
+      },
+      "done": true,
+      "result": null
+    },
+    {
+      "i": 29,
+      "kind": "note",
+      "arg": "두 사람 모두 결과가 나왔을 시각이 지난다",
+      "done": true,
+      "result": null
+    },
+    {
+      "i": 30,
+      "kind": "goto",
+      "arg": "2026-12-11T17:00:00",
+      "done": true,
+      "result": null
+    },
+    {
+      "i": 31,
+      "kind": "expect",
+      "arg": {
+        "name": "이미 안부를 나눈 친구에게는 조용하고, 기록이 없는 친구에게만 연락을 제안해 한 번 알린다",
+        "checks": {
+          "fired_min": 2
+        },
+        "proposals": {
+          "kind": "contact",
+          "status_in": [
+            "PROPOSED",
+            "READY"
+          ],
+          "count": 1,
+          "person": "p_friend_a",
+          "source_kinds": [
+            "conversation"
+          ]
+        },
+        "notifications": {
+          "sent": 1,
+          "stages": [
+            "new"
+          ],
+          "sent_for": {
+            "p_friend_b": 0
+          }
+        }
+      },
+      "done": true,
+      "result": {
+        "ok": true,
+        "detail": ""
+      }
+    },
+    {
+      "i": 32,
+      "kind": "expect",
+      "arg": {
+        "name": "먼저 연락한 친구에게는 제안이 만들어지지 않았다",
+        "proposals": {
+          "person": "p_friend_b",
+          "count": 0
+        }
+      },
+      "done": false,
+      "result": null
+    },
+    {
+      "i": 33,
+      "kind": "note",
+      "arg": "사용자가 직접 연락한다",
+      "done": false,
+      "result": null
+    },
+    {
+      "i": 34,
+      "kind": "say",
+      "arg": {
+        "room": "태윤",
+        "from": "me",
+        "text": "태윤아 면접 결과 나왔어? 어떻게 됐나 궁금해서"
+      },
+      "done": false,
+      "result": null
+    },
+    {
+      "i": 35,
+      "kind": "say",
+      "arg": {
+        "room": "태윤",
+        "from": "them",
+        "text": "아 나왔는데 이번엔 떨어졌어 ㅠ"
+      },
+      "done": false,
+      "result": null
+    },
+    {
+      "i": 36,
+      "kind": "say",
+      "arg": {
+        "room": "태윤",
+        "from": "me",
+        "text": "아쉽다… 많이 준비했는데"
+      },
+      "done": false,
+      "result": null
+    },
+    {
+      "i": 37,
+      "kind": "say",
+      "arg": {
+        "room": "태윤",
+        "from": "them",
+        "text": "응 좀 아쉽긴 한데 생각보다 괜찮아 ㅋㅋ"
+      },
+      "done": false,
+      "result": null
+    },
+    {
+      "i": 38,
+      "kind": "say",
+      "arg": {
+        "room": "태윤",
+        "from": "me",
+        "text": "그래도 이번 주말엔 좀 쉬어. 그동안 고생 많았어"
+      },
+      "done": false,
+      "result": null
+    },
+    {
+      "i": 39,
+      "kind": "say",
+      "arg": {
+        "room": "태윤",
+        "from": "them",
+        "text": "고마워 ㅎㅎ 물어봐 줘서 고맙다"
+      },
+      "done": false,
+      "result": null
+    },
+    {
+      "i": 40,
+      "kind": "advance",
+      "arg": {
+        "minutes": 3
+      },
+      "done": false,
+      "result": null
+    },
+    {
+      "i": 41,
+      "kind": "expect",
+      "arg": {
+        "name": "사용자가 챙긴 것을 확인하고 제안을 끝낸다. 추가 알림은 없다",
+        "proposals": {
+          "person": "p_friend_a",
+          "kind": "contact",
+          "status_in": [
+            "RESOLVED"
+          ],
+          "count": 1
+        },
+        "notifications": {
+          "sent": 1
+        }
+      },
+      "done": false,
+      "result": null
+    }
+  ],
+  "pos": 32,
+  "people": [
+    {
+      "person_id": "p_friend_a",
+      "display_name": "태윤",
+      "relation": "대학 친구",
+      "cadence_days": null,
+      "birthday": null
+    },
+    {
+      "person_id": "p_friend_b",
+      "display_name": "현우",
+      "relation": "고등학교 때부터 친한 친구",
+      "cadence_days": null,
+      "birthday": null
+    }
+  ],
+  "preferences": {
+    "user_name": "테스트"
+  },
+  "messages": [
+    {
+      "person_id": "p_friend_a",
+      "me": true,
+      "at": "12-10T19:00",
+      "text": "오늘 학교 왔었어? 단톡에 올라온 사진에서 본 것 같아서",
+      "id": "msg_3e02af81",
+      "old": false
+    },
+    {
+      "person_id": "p_friend_a",
+      "me": false,
+      "at": "12-10T19:00",
+      "text": "응 잠깐 교수님 뵙고 왔어 ㅋㅋ",
+      "id": "msg_6b3d8ccb",
+      "old": false
+    },
+    {
+      "person_id": "p_friend_a",
+      "me": true,
+      "at": "12-10T19:00",
+      "text": "오랜만에 갔네. 저번에 면접 본 데는 어떻게 됐어?",
+      "id": "msg_7447e2d4",
+      "old": false
+    },
+    {
+      "person_id": "p_friend_a",
+      "me": false,
+      "at": "12-10T19:00",
+      "text": "아직 결과 기다리는 중이야",
+      "id": "msg_8fe23177",
+      "old": false
+    },
+    {
+      "person_id": "p_friend_a",
+      "me": false,
+      "at": "12-10T19:00",
+      "text": "내일 오후 3시에 최종 면접 결과 나온대",
+      "id": "msg_e3b680b5",
+      "old": false
+    },
+    {
+      "person_id": "p_friend_a",
+      "me": true,
+      "at": "12-10T19:00",
+      "text": "아 내일이구나. 마지막 면접 분위기는 괜찮았다며",
+      "id": "msg_92ee1655",
+      "old": false
+    },
+    {
+      "person_id": "p_friend_a",
+      "me": false,
+      "at": "12-10T19:00",
+      "text": "응 근데 기다리니까 자꾸 했던 말들 생각나네",
+      "id": "msg_83f0cd4b",
+      "old": false
+    },
+    {
+      "person_id": "p_friend_a",
+      "me": true,
+      "at": "12-10T19:00",
+      "text": "ㅋㅋ 그럴 때 있지. 좋은 결과 있으면 좋겠다",
+      "id": "msg_5d2930a1",
+      "old": false
+    },
+    {
+      "person_id": "p_friend_a",
+      "me": false,
+      "at": "12-10T19:00",
+      "text": "제발 ㅠㅠ 일단 오늘은 딴생각 좀 해야겠어",
+      "id": "msg_cd98eae2",
+      "old": false
+    },
+    {
+      "person_id": "p_friend_b",
+      "me": false,
+      "at": "12-10T19:00",
+      "text": "야 너 저번에 추천해준 영상 도움 됐다",
+      "id": "msg_60ea9326",
+      "old": false
+    },
+    {
+      "person_id": "p_friend_b",
+      "me": true,
+      "at": "12-10T19:00",
+      "text": "오 그거 봤어? 뭐 때문에?",
+      "id": "msg_31c78f4e",
+      "old": false
+    },
+    {
+      "person_id": "p_friend_b",
+      "me": false,
+      "at": "12-10T19:00",
+      "text": "기사 시험 준비할 때 그거 보면서 정리했었잖아",
+      "id": "msg_999da090",
+      "old": false
+    },
+    {
+      "person_id": "p_friend_b",
+      "me": true,
+      "at": "12-10T19:00",
+      "text": "아 맞네 ㅋㅋ 시험 본 지 좀 됐지?",
+      "id": "msg_c6d76125",
+      "old": false
+    },
+    {
+      "person_id": "p_friend_b",
+      "me": false,
+      "at": "12-10T19:00",
+      "text": "응 근데 결과가 내일 나와",
+      "id": "msg_37e85f83",
+      "old": false
+    },
+    {
+      "person_id": "p_friend_b",
+      "me": true,
+      "at": "12-10T19:00",
+      "text": "드디어 나오네 몇 시에?",
+      "id": "msg_088ad1f4",
+      "old": false
+    },
+    {
+      "person_id": "p_friend_b",
+      "me": false,
+      "at": "12-10T19:00",
+      "text": "오후 2시! 이번엔 붙었으면 좋겠다",
+      "id": "msg_5c469a03",
+      "old": false
+    },
+    {
+      "person_id": "p_friend_b",
+      "me": true,
+      "at": "12-10T19:00",
+      "text": "그동안 고생했는데 잘 됐으면 좋겠다",
+      "id": "msg_9a793d05",
+      "old": false
+    },
+    {
+      "person_id": "p_friend_b",
+      "me": false,
+      "at": "12-10T19:00",
+      "text": "그러게 ㅋㅋ 내일 확인해봐야지",
+      "id": "msg_addfd37c",
+      "old": false
+    },
+    {
+      "person_id": "p_friend_b",
+      "me": true,
+      "at": "12-11T14:05",
+      "text": "발표 났어? 어떻게 됐어",
+      "id": "msg_a5a36c1b",
+      "old": false
+    },
+    {
+      "person_id": "p_friend_b",
+      "me": false,
+      "at": "12-11T14:05",
+      "text": "방금 확인했는데 붙었다!!!",
+      "id": "msg_4ebb4619",
+      "old": false
+    },
+    {
+      "person_id": "p_friend_b",
+      "me": true,
+      "at": "12-11T14:05",
+      "text": "오 진짜? 축하해 ㅋㅋㅋ",
+      "id": "msg_6e2157ac",
+      "old": false
+    },
+    {
+      "person_id": "p_friend_b",
+      "me": false,
+      "at": "12-11T14:05",
+      "text": "드디어 끝났다 속 시원해",
+      "id": "msg_3eb8f469",
+      "old": false
+    },
+    {
+      "person_id": "p_friend_b",
+      "me": true,
+      "at": "12-11T14:05",
+      "text": "고생했다. 준비하느라 주말마다 공부하더니",
+      "id": "msg_1dfff8ff",
+      "old": false
+    }
+  ],
+  "proposals": [
+    {
+      "proposal_id": "prop_28b3bc",
+      "kind": "contact",
+      "title": "태윤 님에게 면접 결과가 나왔는지 물어보세요",
+      "status": "PROPOSED",
+      "version": 1,
+      "body": {
+        "summary": "어제 태윤 님이 오늘 오후 3시에 최종 면접 결과가 나온다고 했어요. 그 뒤로 결과 이야기가 더 없어서, 지금 안부 겸 물어볼 만해요.",
+        "plan": [
+          "태윤 님에게 면접 결과가 나왔는지, 마음은 어떤지 가볍게 물어보세요.",
+          "상대가 결과를 알려 주면, 필요하면 다음에 같이 챙길 일을 제가 정리해 드릴게요."
+        ],
+        "rationale": "태윤 님이 최종 면접 결과가 12월 11일 오후 3시에 나온다고 직접 말했고, 기다리면서 자꾸 면접 때 했던 말이 생각난다고 했어요.",
+        "evidence_refs": [
+          "msg_e3b680b5",
+          "msg_83f0cd4b"
+        ],
+        "cost_estimate_krw": 0,
+        "ask_them": [],
+        "sources": [
+          {
+            "kind": "conversation",
+            "ref": "msg_e3b680b5",
+            "person_id": "태윤",
+            "sender": "other",
+            "at": "2026-12-10T19:00:00+09:00",
+            "when": "12월 10일 목요일",
+            "text": "내일 오후 3시에 최종 면접 결과 나온대"
+          },
+          {
+            "kind": "conversation",
+            "ref": "msg_83f0cd4b",
+            "person_id": "태윤",
+            "sender": "other",
+            "at": "2026-12-10T19:00:00+09:00",
+            "when": "12월 10일 목요일",
+            "text": "응 근데 기다리니까 자꾸 했던 말들 생각나네"
+          }
+        ]
+      },
+      "person_id": "p_friend_a",
+      "versions": [
+        {
+          "version": 1,
+          "change": "처음 만든 제안"
+        }
+      ],
+      "decisions": []
+    }
+  ],
+  "notifications": [
+    {
+      "id": 1,
+      "proposal_id": "prop_28b3bc",
+      "stage": "new",
+      "urgency": "normal",
+      "title": "태윤 님에게 면접 결과가 나왔는지 물어보세요",
+      "body": "어제 태윤 님이 오늘 오후 3시에 최종 면접 결과가 나온다고 했어요. 그 뒤로 결과 이야기가 더 없어서, 지금 안부 겸 물어볼 만해요.",
+      "reason": "면접 결과가 나올 시각이 지났고, 이후 기록에 결과를 묻거나 나눈 대화가 아직 없습니다.",
+      "status": "SENT",
+      "status_reason": null,
+      "created_at": "2026-12-11T17:00:00+09:00",
+      "send_after": null,
+      "sent_at": "2026-12-11T17:00:00+09:00"
+    }
+  ],
+  "approvals": [],
+  "chat": [],
+  "watches": [],
+  "checks": [
+    {
+      "check_id": "check_de780b",
+      "person_id": "p_friend_b",
+      "topic": "기사 시험 결과 확인",
+      "objective": "2026-12-11 14:00에 p_friend_b 님의 기사 시험 결과가 나온다. 2026-12-10 19:00부터 2026-12-11 14:30까지의 대화 기록을 보고 결과가 나왔는지, 사용자가 이미 합격/결과에 대해 이야기를 나눴는지 확인한다.",
+      "due_at": "2026-12-11T14:30:00+09:00",
+      "proposal_id": null,
+      "status": "FIRED",
+      "created_at": "2026-12-10T19:03:00+09:00"
+    },
+    {
+      "check_id": "check_fac7ba",
+      "person_id": "p_friend_a",
+      "topic": "면접 결과 확인",
+      "objective": "2026-12-11 15:00에 p_friend_a 님의 최종 면접 결과가 나온다. 2026-12-10 19:00 대화 뒤로 사용자가 결과를 물었거나 안부를 나눴는지 기록 원문으로 확인하고, 아직 별도 연락이 없으면 지금 제안할 행동이 있는지 판단한다.",
+      "due_at": "2026-12-11T15:30:00+09:00",
+      "proposal_id": null,
+      "status": "FIRED",
+      "created_at": "2026-12-10T19:03:00+09:00"
+    }
+  ],
+  "wiki": [
+    {
+      "path": "people/p_friend_a.md",
+      "text": "# p_friend_a — 대학 친구\n\n## 관계\n- 어떤 사이: 대학 친구\n- 나누는 이야기: 근황과 진로 소식을 주고받는다. p_friend_a가 면접 결과를 기다리며 불안한 마음을 꺼냈고, 사용자가 이를 받아 주었다. (msg_7447e2d4, msg_8fe23177, msg_e3b680b5, msg_83f0cd4b, msg_5d2930a1)\n\n## 이 사람\n\n### 처지\n- 학교에 잠깐 들러 교수님을 뵙고 왔다. (msg_6b3d8ccb)\n\n### 마음 쓰는 것\n- 저번에 본 면접의 최종 결과를 기다리고 있다. 결과는 2026-12-11 15:00에 나온다. (msg_8fe23177, msg_e3b680b5)\n- 면접 결과를 기다리며 면접 때 했던 말들을 자꾸 떠올릴 만큼 신경 쓰고 있다. (msg_83f0cd4b)\n\n## 지켜보는 것\n- 진로 관련 불안이나 걱정을 사용자에게 털어놓는다. 본 날: 2026-12-10 (msg_83f0cd4b)\n\n## 최근 사건\n- 2026-12-10 19:00 학교에 잠깐 들러 교수님을 뵙고 왔다. (msg_6b3d8ccb)\n- 2026-12-11 15:00 저번에 본 면접의 최종 결과가 나올 예정이다. 결과를 기다리며 마음을 쓰고 있다. (msg_e3b680b5, msg_83f0cd4b)\n"
+    },
+    {
+      "path": "people/p_friend_b.md",
+      "text": "# p_friend_b — 고등학교 때부터 친한 친구\n\n## 관계\n- 어떤 사이: 고등학교 때부터 친한 친구 (msg_60ea9326)\n- 주고받은 것: 사용자가 예전에 기사 시험 준비에 도움이 되는 영상을 추천해 줬고, p_friend_b가 그 도움이 됐다고 말했다. (msg_60ea9326, msg_999da090)\n\n## 이 사람\n\n### 마음 쓰는 것\n- 기사 시험 결과를 기다리고 있었고, 2026-12-11 14:00 발표에서 합격했다. 준비하느라 주말마다 공부했다고 보인다. (msg_37e85f83, msg_5c469a03, msg_4ebb4619, msg_1dfff8ff)\n\n## 지켜보는 것\n- 사용자가 해 준 도움을 나중에 다시 언급하며 고맙게 전한다. 본 날: 2026-12-10 (msg_60ea9326)\n- 큰 고비가 끝났을 때 곧바로 소식을 전하고 안도감을 드러낸다. 본 날: 2026-12-11 (msg_4ebb4619, msg_3eb8f469)\n\n## 최근 사건\n- 2026-12-11 14:05 기사 시험 발표를 확인하고 합격했다고 알렸으며, 드디어 끝나서 속 시원하다고 말했다. (msg_4ebb4619, msg_3eb8f469)\n"
+    }
+  ],
+  "activity": [
+    {
+      "seq": 11,
+      "at": "12-11T17:00",
+      "type": "NotificationSent",
+      "source": "notifier",
+      "subject": "p_friend_a",
+      "payload": {
+        "notification_id": 1,
+        "proposal_id": "prop_28b3bc",
+        "stage": "new"
+      },
+      "runs": []
+    },
+    {
+      "seq": 10,
+      "at": "12-11T17:00",
+      "type": "NotificationRequested",
+      "source": "proposal",
+      "subject": "p_friend_a",
+      "payload": {
+        "notification_id": 1,
+        "proposal_id": "prop_28b3bc",
+        "stage": "new"
+      },
+      "runs": []
+    },
+    {
+      "seq": 9,
+      "at": "12-11T17:00",
+      "type": "ProposalCreated",
+      "source": "proposal",
+      "subject": "p_friend_a",
+      "payload": {
+        "proposal_id": "prop_28b3bc",
+        "version": 1,
+        "status": "PROPOSED",
+        "title": "p_friend_a 님에게 면접 결과가 나왔는지 물어보세요"
+      },
+      "runs": []
+    },
+    {
+      "seq": 8,
+      "at": "12-11T17:00",
+      "type": "CheckDue",
+      "source": "scheduler",
+      "subject": "p_friend_a",
+      "payload": {
+        "check_id": "check_fac7ba",
+        "person_id": "p_friend_a",
+        "topic": "면접 결과 확인",
+        "objective": "2026-12-11 15:00에 p_friend_a 님의 최종 면접 결과가 나온다. 2026-12-10 19:00 대화 뒤로 사용자가 결과를 물었거나 안부를 나눴는지 기록 원문으로 확인하고, 아직 별도 연락이 없으면 지금 제안할 행동이 있는지 판단한다.",
+        "proposal_id": null,
+        "due_at": "2026-12-11T15:30:00+09:00"
+      },
+      "runs": [
+        {
+          "agent": "proposal",
+          "status": "DONE",
+          "seconds": 23.1,
+          "tokens": 67698,
+          "verdict": [
+            "CREATE"
+          ],
+          "report_conflict": false,
+          "observed_events": [
+            {
+              "event_id": "evt_a61a08aa3b",
+              "type": "ProposalCreated",
+              "payload": {
+                "proposal_id": "prop_28b3bc",
+                "version": 1,
+                "status": "PROPOSED",
+                "title": "p_friend_a 님에게 면접 결과가 나왔는지 물어보세요"
+              }
+            },
+            {
+              "event_id": "evt_b8131c8e83",
+              "type": "NotificationRequested",
+              "payload": {
+                "notification_id": 1,
+                "proposal_id": "prop_28b3bc",
+                "stage": "new"
+              }
+            }
+          ],
+          "why": "예약한 재평가 시각이 지나 원문 대화를 확인한 결과, 2026-12-10 19:00 이후로 면접 결과를 묻거나 결과를 주고받은 기록이 없었습니다. 면접 결과가 나오기로 한 시각은 지났고, 상대가 결과를 기다리며 불안해한 근거가 있어 지금 안부 겸 물어보는 연락 제안을 새로 만들었습니다.",
+          "tools": [
+            "list_proposals",
+            "read_file",
+            "get_person",
+            "read_file",
+            "read_messages",
+            "get_preferences",
+            "upsert_proposal",
+            "upsert_proposal"
+          ]
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "at": "12-11T17:00",
+      "type": "CheckDue",
+      "source": "scheduler",
+      "subject": "p_friend_b",
+      "payload": {
+        "check_id": "check_de780b",
+        "person_id": "p_friend_b",
+        "topic": "기사 시험 결과 확인",
+        "objective": "2026-12-11 14:00에 p_friend_b 님의 기사 시험 결과가 나온다. 2026-12-10 19:00부터 2026-12-11 14:30까지의 대화 기록을 보고 결과가 나왔는지, 사용자가 이미 합격/결과에 대해 이야기를 나눴는지 확인한다.",
+        "proposal_id": null,
+        "due_at": "2026-12-11T14:30:00+09:00"
+      },
+      "runs": [
+        {
+          "agent": "proposal",
+          "status": "DONE",
+          "seconds": 8.3,
+          "tokens": 25363,
+          "verdict": [
+            "IGNORE"
+          ],
+          "report_conflict": false,
+          "observed_events": [],
+          "why": "시험 결과 발표 이후 대화 기록을 확인한 결과, 사용자가 2026-12-11 14:05에 먼저 결과를 물었고 p_friend_b 님이 합격 소식을 전했으며 축하 대화까지 이미 오갔습니다. CheckDue의 목적이 이미 충족되어 새 제안이 필요 없습니다.",
+          "tools": [
+            "read_messages",
+            "list_proposals",
+            "read_file",
+            "read_file",
+            "read_file"
+          ]
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "at": "12-11T14:08",
+      "type": "MemoryUpdated",
+      "source": "human_modeling",
+      "subject": "p_friend_b",
+      "payload": {
+        "person_id": "p_friend_b",
+        "changed_documents": [
+          "/memory/people/p_friend_b.md"
+        ],
+        "summary": "p_friend_b 문서에 기사 시험 합격 소식과 그에 따른 안도감을 최근 사건으로 반영했고, 큰 고비가 끝났을 때 바로 소식을 전하며 감정을 드러내는 모습을 지켜보는 것으로 추가했습니다.",
+        "evidence_refs": [
+          "msg_4ebb4619",
+          "msg_3eb8f469",
+          "msg_1dfff8ff",
+          "msg_37e85f83",
+          "msg_5c469a03"
+        ],
+        "origin": "MessagesReceived",
+        "backfill": false
+      },
+      "runs": [
+        {
+          "agent": "proposal",
+          "status": "DONE",
+          "seconds": 7.4,
+          "tokens": 25564,
+          "verdict": [
+            "IGNORE"
+          ],
+          "report_conflict": false,
+          "observed_events": [],
+          "why": "방금 대화 안에서 사용자가 이미 결과를 물었고 바로 축하와 안부를 전했습니다. 새로 생긴 준비할 일이나 나중에 다시 챙겨야 할 날짜도 확인되지 않아, 지금 별도 제안을 만들 계기가 아닙니다.",
+          "tools": [
+            "read_messages",
+            "list_proposals",
+            "read_file",
+            "read_file"
+          ]
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "at": "12-11T14:08",
+      "type": "MessagesReceived",
+      "source": "collector",
+      "subject": "p_friend_b",
+      "payload": {
+        "batch_id": "bat_9339c23a",
+        "person_id": "p_friend_b",
+        "count": 5,
+        "first_ts": "2026-12-11T14:05:00+09:00",
+        "last_ts": "2026-12-11T14:05:00+09:00",
+        "backfill": false
+      },
+      "runs": [
+        {
+          "agent": "human_modeling",
+          "status": "DONE",
+          "seconds": 13.6,
+          "tokens": 30395,
+          "verdict": "changed",
+          "report_conflict": false,
+          "observed_events": [],
+          "why": "p_friend_b 문서에 기사 시험 합격 소식과 그에 따른 안도감을 최근 사건으로 반영했고, 큰 고비가 끝났을 때 바로 소식을 전하며 감정을 드러내는 모습을 지켜보는 것으로 추가했습니다.",
+          "tools": [
+            "get_person",
+            "read_file",
+            "read_file",
+            "read_messages",
+            "edit_file"
+          ]
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "at": "12-10T19:03",
+      "type": "MemoryUpdated",
+      "source": "human_modeling",
+      "subject": "p_friend_b",
+      "payload": {
+        "person_id": "p_friend_b",
+        "changed_documents": [
+          "/memory/people/p_friend_b.md"
+        ],
+        "summary": "p_friend_b 문서를 새로 만들고, 기사 시험 결과가 2026-12-11 14:00에 나온다는 점과 그 결과를 기다리며 합격을 바라고 있다는 점, 그리고 예전 추천에 대해 뒤늦게 도움 됐다고 전한 일을 기록했습니다.",
+        "evidence_refs": [
+          "msg_60ea9326",
+          "msg_999da090",
+          "msg_37e85f83",
+          "msg_5c469a03"
+        ],
+        "origin": "MessagesReceived",
+        "backfill": false
+      },
+      "runs": [
+        {
+          "agent": "proposal",
+          "status": "DONE",
+          "seconds": 17.2,
+          "tokens": 52959,
+          "verdict": [
+            "SCHEDULE_CHECK"
+          ],
+          "report_conflict": false,
+          "observed_events": [],
+          "why": "p_friend_b의 기사 시험 결과는 2026-12-11 14:00에 나오는, 끝나는 시각이 정해진 일입니다. 방금 나눈 대화 안에서 이미 이 이야기를 했고 지금 바로 연락을 권할 계기는 아니므로, 결과가 나온 뒤 사용자가 이미 이야기를 나눴는지 확인할 수 있게 2026-12-11 14:30으로 재평가를 예약했습니다.",
+          "tools": [
+            "list_proposals",
+            "read_messages",
+            "read_file",
+            "read_file",
+            "list_checks",
+            "list_watches",
+            "schedule_check"
+          ]
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "at": "12-10T19:03",
+      "type": "MemoryUpdated",
+      "source": "human_modeling",
+      "subject": "p_friend_a",
+      "payload": {
+        "person_id": "p_friend_a",
+        "changed_documents": [
+          "/memory/people/p_friend_a.md"
+        ],
+        "summary": "p_friend_a 문서를 새로 만들어, 대학 친구라는 관계와 이번 대화에서 드러난 진로 상황(최종 면접 결과를 2026-12-11 15:00에 기다리고 있음), 그에 따른 불안, 그리고 사용자에게 그 걱정을 털어놓은 점을 기록했습니다.",
+        "evidence_refs": [
+          "msg_6b3d8ccb",
+          "msg_8fe23177",
+          "msg_e3b680b5",
+          "msg_83f0cd4b",
+          "msg_5d2930a1",
+          "msg_7447e2d4"
+        ],
+        "origin": "MessagesReceived",
+        "backfill": false
+      },
+      "runs": [
+        {
+          "agent": "proposal",
+          "status": "DONE",
+          "seconds": 15.4,
+          "tokens": 53337,
+          "verdict": [
+            "SCHEDULE_CHECK"
+          ],
+          "report_conflict": false,
+          "observed_events": [],
+          "why": "방금 대화에서 나온 소식으로, p_friend_a 님은 2026-12-11 15:00에 최종 면접 결과를 기다리고 있습니다. 사용자는 이미 그 대화 안에 있어 지금 다시 연락을 권할 상황은 아니고, 끝나는 시각이 분명한 일이므로 결과가 나온 뒤 안부를 나눴는지 확인할 재평가를 30분 후로 예약했습니다.",
+          "tools": [
+            "read_messages",
+            "list_proposals",
+            "read_file",
+            "read_file",
+            "list_checks",
+            "schedule_check"
+          ]
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "at": "12-10T19:03",
+      "type": "MessagesReceived",
+      "source": "collector",
+      "subject": "p_friend_b",
+      "payload": {
+        "batch_id": "bat_8a699a76",
+        "person_id": "p_friend_b",
+        "count": 9,
+        "first_ts": "2026-12-10T19:00:00+09:00",
+        "last_ts": "2026-12-10T19:00:00+09:00",
+        "backfill": false
+      },
+      "runs": [
+        {
+          "agent": "human_modeling",
+          "status": "DONE",
+          "seconds": 12.9,
+          "tokens": 29788,
+          "verdict": "changed",
+          "report_conflict": false,
+          "observed_events": [],
+          "why": "p_friend_b 문서를 새로 만들고, 기사 시험 결과가 2026-12-11 14:00에 나온다는 점과 그 결과를 기다리며 합격을 바라고 있다는 점, 그리고 예전 추천에 대해 뒤늦게 도움 됐다고 전한 일을 기록했습니다.",
+          "tools": [
+            "get_person",
+            "read_messages",
+            "read_file",
+            "ls",
+            "write_file"
+          ]
+        }
+      ]
+    },
+    {
+      "seq": 1,
+      "at": "12-10T19:03",
+      "type": "MessagesReceived",
+      "source": "collector",
+      "subject": "p_friend_a",
+      "payload": {
+        "batch_id": "bat_4630528f",
+        "person_id": "p_friend_a",
+        "count": 9,
+        "first_ts": "2026-12-10T19:00:00+09:00",
+        "last_ts": "2026-12-10T19:00:00+09:00",
+        "backfill": false
+      },
+      "runs": [
+        {
+          "agent": "human_modeling",
+          "status": "DONE",
+          "seconds": 16.9,
+          "tokens": 41008,
+          "verdict": "changed",
+          "report_conflict": false,
+          "observed_events": [],
+          "why": "p_friend_a 문서를 새로 만들어, 대학 친구라는 관계와 이번 대화에서 드러난 진로 상황(최종 면접 결과를 2026-12-11 15:00에 기다리고 있음), 그에 따른 불안, 그리고 사용자에게 그 걱정을 털어놓은 점을 기록했습니다.",
+          "tools": [
+            "read_messages",
+            "read_file",
+            "get_person",
+            "glob",
+            "glob",
+            "ls",
+            "write_file"
+          ]
+        }
+      ]
+    }
+  ],
+  "world": {
+    "listings": [],
+    "web": [],
+    "places": [],
+    "bookings": [],
+    "calendar": []
+  },
+  "totals": {
+    "runs": 8,
+    "input": 321662,
+    "output": 4450
+  }
+}

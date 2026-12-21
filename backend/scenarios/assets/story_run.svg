@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="720" height="1280">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2a6b"/><stop offset=".45" stop-color="#e8627a"/><stop offset=".7" stop-color="#ffb56b"/></linearGradient>
+<linearGradient id="river" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6a56a"/><stop offset="1" stop-color="#3a3f86"/></linearGradient>
+<linearGradient id="path" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b5a72"/><stop offset="1" stop-color="#2c2738"/></linearGradient>
+</defs>
+<rect width="720" height="640" fill="url(#sky)"/>
+<circle cx="470" cy="560" r="86" fill="#fff1c9" opacity=".95"/>
+<path d="M0 560 L60 560 L60 500 L90 500 L90 470 L130 470 L130 530 L180 530 L180 440 L215 440 L215 520 L270 520 L270 560 L720 560 L720 640 L0 640Z" fill="#33285a" opacity=".85"/>
+<path d="M300 560 L300 505 L330 505 L330 475 L352 475 L352 535 L420 535 L420 560Z M560 560 L560 490 L600 490 L600 455 L640 455 L640 540 L720 540 L720 560Z" fill="#3d2f66" opacity=".8"/>
+<rect y="600" width="720" height="250" fill="url(#river)"/>
+<g stroke="#2a2350" stroke-width="10" fill="none"><path d="M-20 640 H740"/><path d="M40 640 Q200 520 360 640 Q520 520 680 640"/></g>
+<g stroke="#2a2350" stroke-width="4"><path d="M120 596 V640 M200 582 V640 M280 596 V640 M440 596 V640 M520 582 V640 M600 596 V640"/></g>
+<g fill="#fff1c9" opacity=".55"><rect x="430" y="660" width="90" height="6" rx="3"/><rect x="410" y="690" width="130" height="6" rx="3"/><rect x="440" y="722" width="70" height="6" rx="3"/><rect x="420" y="756" width="110" height="6" rx="3"/></g>
+<path d="M0 850 H720 V1280 H0Z" fill="url(#path)"/>
+<path d="M300 850 L420 850 L720 1280 L0 1280Z" fill="#8d6f7d" opacity=".55"/>
+<g stroke="#f4e3c8" stroke-width="6" stroke-dasharray="46 40" opacity=".8"><path d="M360 860 L360 1280"/></g>
+<g fill="#2a2350"><circle cx="130" cy="800" r="46"/><circle cx="80" cy="820" r="34"/><rect x="118" y="820" width="12" height="60"/><circle cx="640" cy="790" r="52"/><rect x="634" y="810" width="12" height="70"/></g>
+<!-- 손목과 러닝 워치 -->
+<path d="M150 1280 C190 1150 250 1060 330 1010 L470 1090 C420 1150 380 1220 360 1280Z" fill="#e8b697"/>
+<g transform="rotate(30 400 1050)">
+<rect x="318" y="930" width="164" height="60" rx="18" fill="#1a1a22"/><rect x="318" y="1110" width="164" height="60" rx="18" fill="#1a1a22"/>
+<rect x="300" y="960" width="200" height="180" rx="46" fill="#101016" stroke="#55555f" stroke-width="6"/>
+<rect x="318" y="978" width="164" height="144" rx="32" fill="#0b2a1c"/>
+<text x="400" y="1012" font-family="Helvetica, Arial" font-size="20" fill="#7dffb1" text-anchor="middle" font-weight="700">RUN</text>
+<text x="400" y="1062" font-family="Helvetica, Arial" font-size="46" fill="#ffffff" text-anchor="middle" font-weight="800">10.02</text>
+<text x="400" y="1086" font-family="Helvetica, Arial" font-size="18" fill="#7dffb1" text-anchor="middle" font-weight="700">km</text>
+<text x="400" y="1110" font-family="Helvetica, Arial" font-size="17" fill="#c9d6cf" text-anchor="middle">52:18</text>
+</g>
+</svg>

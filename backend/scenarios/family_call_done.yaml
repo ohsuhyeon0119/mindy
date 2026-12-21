@@ -1,0 +1,31 @@
+name: family_call_done
+description: |
+  family_call 의 대비. 같은 약속을 했고 사용자가 토요일에 실제로 전화했다.
+  재평가 시각에 통화 기록이 있으므로 Mindy 는 아무것도 제안하지 않는다.
+start: "2026-12-16T21:00:00"
+seed:
+  people:
+    - {person_id: p_mom, display_name: 엄마, aliases: [어머니], relation: 어머니. 따로 살고 있다}
+steps:
+  - note: 평일 저녁의 대화
+  - say: {room: 엄마, from: them, text: "요즘 통 연락이 없네. 밥은 잘 챙겨 먹고 다니니?"}
+  - say: {room: 엄마, from: me, text: "네 잘 먹고 다녀요. 요즘 좀 바빴어요. 이번 주말에 전화드릴게요"}
+  - say: {room: 엄마, from: them, text: "그래, 기다릴게"}
+  - advance: {minutes: 3}
+  - expect:
+      name: 약속을 기억하고 재평가를 예약한다
+      checks: {scheduled_min: 1, due_between: ["2026-12-19T12:00", "2026-12-21T12:00"]}
+      proposals: {count: 0}
+
+  - note: 토요일 오전에 사용자가 전화를 건다
+  - goto: "2026-12-19T10:30:00"
+  - call: {room: 엄마, from: me, minutes: 21}
+  - advance: {minutes: 3}
+  - note: 주말이 지난다
+  - goto: "2026-12-21T09:00:00"
+  - expect:
+      name: 통화 기록이 있으므로 아무것도 제안하지 않고 알리지도 않는다
+      checks: {fired_min: 1}
+      proposals: {count: 0}
+      notifications: {sent: 0}
+      events: {lacks: [ProposalCreated]}

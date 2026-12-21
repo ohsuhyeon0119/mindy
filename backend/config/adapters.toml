@@ -1,0 +1,33 @@
+# 바깥과 닿는 부품의 선택. 값은 mindy/adapters/registry.py 에 등록된 이름이다.
+# 새 메신저나 정보원을 붙일 때는 어댑터를 하나 쓰고 여기에 한 줄 추가한다.
+
+[adapters]
+notifier = "log"          # log | simulator (iOS Simulator 전용)
+calendar = "world"
+booking = "world"
+message_sources = ["queue", "stories"]   # queue: 메신저 메시지와 통화 기록이 들어오는 통로 / stories: 사용자가 끝까지 본 스토리만 내보낸다
+
+# 정보원. Web Monitoring 과 researcher 가 list_sources 로 본다.
+[sources.livestage]
+adapter = "world_listing"
+kind = "listing"          # listing: 항목 ID 가 있어 규칙으로 새 항목을 가릴 수 있다 / search: 판단이 필요하다
+collection = "listings"
+description = "예매처. 주최 측이 올린 공식 공고와 선택지별 가격이 있다."
+label = "라이브스테이지 예매처"
+url_template = "{base}/web/livestage/{id}"
+
+[sources.websearch]
+adapter = "world_search"
+kind = "search"
+collection = "web"
+description = "일반 웹 검색. 기사, 개인 글, 소문이 섞여 있다."
+label = "웹 검색"
+url_template = "{base}/web/search/{id}"
+
+[sources.places]
+adapter = "world_search"
+kind = "search"
+collection = "places"
+description = "장소와 상품 검색. 식당, 카페, 선물 후보. 위치와 가격이 있다."
+label = "장소·상품 검색"
+url_template = "{base}/web/places/{id}"

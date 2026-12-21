@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="720" height="1280">
+<defs><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9cfc2"/><stop offset="1" stop-color="#b9a995"/></linearGradient></defs>
+<rect width="720" height="1280" fill="url(#fl)"/>
+<g stroke="#a39480" stroke-width="3" opacity=".7"><path d="M0 320 H720 M0 640 H720 M0 960 H720 M240 0 V320 M480 320 V640 M180 640 V960 M540 960 V1280"/></g>
+<rect x="0" y="0" width="720" height="150" fill="#6d5846"/><rect x="0" y="150" width="720" height="18" fill="#4f3f31"/>
+<ellipse cx="270" cy="560" rx="200" ry="40" fill="#000" opacity=".18"/>
+<!-- 왼쪽 신발: 옆모습 -->
+<g transform="translate(70 330)">
+<path d="M10 190 C10 120 60 70 130 60 L200 30 C230 20 260 40 270 70 L300 130 C360 140 400 160 400 200 L400 220 L10 220Z" fill="#2f6fd6"/>
+<path d="M130 60 L200 30 C230 20 260 40 270 70 L285 100 L170 130Z" fill="#1d4ea3"/>
+<g stroke="#fff" stroke-width="8" stroke-linecap="round"><path d="M165 85 L250 60 M175 108 L262 84 M185 130 L274 108"/></g>
+<path d="M60 150 C140 120 240 140 380 190" stroke="#ffd447" stroke-width="12" fill="none"/>
+<path d="M0 220 H410 V250 C410 262 400 268 388 268 H22 C8 268 0 260 0 248Z" fill="#f2efe8"/>
+<path d="M0 252 H410" stroke="#8f8a80" stroke-width="5" stroke-dasharray="26 12"/>
+</g>
+<!-- 오른쪽 신발: 뒤집혀 밑창이 보인다 -->
+<ellipse cx="470" cy="1010" rx="150" ry="36" fill="#000" opacity=".18"/>
+<g transform="translate(330 610) rotate(12)">
+<path d="M70 0 C150 -10 210 40 215 130 C220 230 205 320 150 370 C110 405 50 400 25 350 C-5 290 0 200 10 120 C16 60 30 6 70 0Z" fill="#35363c"/>
+<g fill="#55565e"><rect x="40" y="40" width="130" height="16" rx="8"/><rect x="34" y="76" width="150" height="16" rx="8"/><rect x="30" y="112" width="160" height="16" rx="8"/><rect x="30" y="268" width="130" height="16" rx="8"/><rect x="40" y="304" width="100" height="16" rx="8"/></g>
+<!-- 닳아서 무늬가 사라진 부분 -->
+<ellipse cx="118" cy="195" rx="78" ry="56" fill="#8a8b92"/><ellipse cx="124" cy="198" rx="50" ry="34" fill="#b9bac0"/>
+<ellipse cx="74" cy="336" rx="44" ry="30" fill="#8a8b92"/><ellipse cx="72" cy="338" rx="24" ry="16" fill="#c9cad0"/>
+<path d="M86 172 l40 30 M140 170 l-30 44" stroke="#6a6b72" stroke-width="3"/>
+</g>
+</svg>

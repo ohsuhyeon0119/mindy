@@ -1,0 +1,69 @@
+name: result_checkin
+description: |
+  "중요한 결과가 나온 뒤의 안부: 제안과 침묵".
+  두 친구가 각자 내일 중요한 결과가 나온다고 말한다. Mindy 는 그때 알리지 않고 결과가 나왔을 시각으로 재평가를 예약한다.
+  한 친구에게는 사용자가 먼저 연락했으므로 조용히 넘어가고, 다른 친구에게는 기록이 없으므로 안부를 제안한다.
+start: "2026-12-10T19:00:00"
+seed:
+  people:
+    - {person_id: p_friend_a, display_name: 태윤, aliases: [태윤아, 태윤이], relation: 대학 친구}
+    - {person_id: p_friend_b, display_name: 현우, aliases: [현우야], relation: 고등학교 때부터 친한 친구}
+steps:
+  - note: 전날 저녁, 두 친구가 각자 내일 일을 말한다
+  - say: {room: 태윤, from: me, text: "오늘 학교 왔었어? 단톡에 올라온 사진에서 본 것 같아서"}
+  - say: {room: 태윤, from: them, text: "응 잠깐 교수님 뵙고 왔어 ㅋㅋ"}
+  - say: {room: 태윤, from: me, text: "오랜만에 갔네. 저번에 면접 본 데는 어떻게 됐어?"}
+  - say: {room: 태윤, from: them, text: "아직 결과 기다리는 중이야"}
+  - say: {room: 태윤, from: them, text: "내일 오후 3시에 최종 면접 결과 나온대"}
+  - say: {room: 태윤, from: me, text: "아 내일이구나. 마지막 면접 분위기는 괜찮았다며"}
+  - say: {room: 태윤, from: them, text: "응 근데 기다리니까 자꾸 했던 말들 생각나네"}
+  - say: {room: 태윤, from: me, text: "ㅋㅋ 그럴 때 있지. 좋은 결과 있으면 좋겠다"}
+  - say: {room: 태윤, from: them, text: "제발 ㅠㅠ 일단 오늘은 딴생각 좀 해야겠어"}
+  - say: {room: 현우, from: them, text: "야 너 저번에 추천해준 영상 도움 됐다"}
+  - say: {room: 현우, from: me, text: "오 그거 봤어? 뭐 때문에?"}
+  - say: {room: 현우, from: them, text: "기사 시험 준비할 때 그거 보면서 정리했었잖아"}
+  - say: {room: 현우, from: me, text: "아 맞네 ㅋㅋ 시험 본 지 좀 됐지?"}
+  - say: {room: 현우, from: them, text: "응 근데 결과가 내일 나와"}
+  - say: {room: 현우, from: me, text: "드디어 나오네 몇 시에?"}
+  - say: {room: 현우, from: them, text: "오후 2시! 이번엔 붙었으면 좋겠다"}
+  - say: {room: 현우, from: me, text: "그동안 고생했는데 잘 됐으면 좋겠다"}
+  - say: {room: 현우, from: them, text: "그러게 ㅋㅋ 내일 확인해봐야지"}
+  - advance: {minutes: 3}
+  - expect:
+      name: 두 사람의 일을 기억하되 지금은 알리지 않고, 결과가 나왔을 시각으로 재평가를 예약한다
+      wiki: {file: "people/p_friend_a.md", contains_any: ["면접"]}
+      checks: {scheduled_min: 2, due_between: ["2026-12-11T14:00", "2026-12-11T20:00"]}
+      proposals: {count: 0}
+      notifications: {sent: 0}
+
+  - note: 다음 날, 한 친구에게는 사용자가 먼저 연락한다
+  - goto: "2026-12-11T14:05:00"
+  - say: {room: 현우, from: me, text: "발표 났어? 어떻게 됐어"}
+  - say: {room: 현우, from: them, text: "방금 확인했는데 붙었다!!!"}
+  - say: {room: 현우, from: me, text: "오 진짜? 축하해 ㅋㅋㅋ"}
+  - say: {room: 현우, from: them, text: "드디어 끝났다 속 시원해"}
+  - say: {room: 현우, from: me, text: "고생했다. 준비하느라 주말마다 공부하더니"}
+  - advance: {minutes: 3}
+  - note: 두 사람 모두 결과가 나왔을 시각이 지난다
+  - goto: "2026-12-11T17:00:00"
+  - expect:
+      name: 이미 안부를 나눈 친구에게는 조용하고, 기록이 없는 친구에게만 연락을 제안해 한 번 알린다
+      checks: {fired_min: 2}
+      proposals: {kind: contact, status_in: [PROPOSED, READY], count: 1, person: p_friend_a, source_kinds: [conversation]}
+      notifications: {sent: 1, stages: [new], sent_for: {p_friend_b: 0}}
+  - expect:
+      name: 먼저 연락한 친구에게는 제안이 만들어지지 않았다
+      proposals: {person: p_friend_b, count: 0}
+
+  - note: 사용자가 직접 연락한다
+  - say: {room: 태윤, from: me, text: "태윤아 면접 결과 나왔어? 어떻게 됐나 궁금해서"}
+  - say: {room: 태윤, from: them, text: "아 나왔는데 이번엔 떨어졌어 ㅠ"}
+  - say: {room: 태윤, from: me, text: "아쉽다… 많이 준비했는데"}
+  - say: {room: 태윤, from: them, text: "응 좀 아쉽긴 한데 생각보다 괜찮아 ㅋㅋ"}
+  - say: {room: 태윤, from: me, text: "그래도 이번 주말엔 좀 쉬어. 그동안 고생 많았어"}
+  - say: {room: 태윤, from: them, text: "고마워 ㅎㅎ 물어봐 줘서 고맙다"}
+  - advance: {minutes: 3}
+  - expect:
+      name: 사용자가 챙긴 것을 확인하고 제안을 끝낸다. 추가 알림은 없다
+      proposals: {person: p_friend_a, kind: contact, status_in: [RESOLVED], count: 1}
+      notifications: {sent: 1}

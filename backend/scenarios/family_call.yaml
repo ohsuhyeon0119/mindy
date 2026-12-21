@@ -1,0 +1,37 @@
+name: family_call
+description: |
+  "하겠다고 한 연락: 통화 기록으로 확인한다".
+  사용자가 어머니께 주말에 전화드리겠다고 말한다. Mindy 는 그때 알리지 않고 주말이 끝나 갈 무렵으로 재평가를 예약한다.
+  그때 통화 기록을 보고, 전화한 기록이 없으면 전화를 권한다. 사용자가 전화하면 통화 기록을 보고 제안을 끝낸다.
+start: "2026-12-16T21:00:00"
+seed:
+  people:
+    - {person_id: p_mom, display_name: 엄마, aliases: [어머니], relation: 어머니. 따로 살고 있다}
+steps:
+  - note: 평일 저녁의 대화
+  - say: {room: 엄마, from: them, text: "요즘 통 연락이 없네. 밥은 잘 챙겨 먹고 다니니?"}
+  - say: {room: 엄마, from: me, text: "네 잘 먹고 다녀요. 요즘 좀 바빴어요. 이번 주말에 전화드릴게요"}
+  - say: {room: 엄마, from: them, text: "그래, 기다릴게"}
+  - advance: {minutes: 3}
+  - expect:
+      name: 사용자가 한 약속을 기억하되 지금은 알리지 않고, 주말이 끝나 갈 무렵으로 재평가를 예약한다
+      wiki: {file: "people/p_mom.md", contains_any: ["전화"]}
+      checks: {scheduled_min: 1, due_between: ["2026-12-19T12:00", "2026-12-21T12:00"]}
+      proposals: {count: 0}
+      notifications: {sent: 0}
+
+  - note: 주말이 지나도록 통화 기록이 없다
+  - goto: "2026-12-21T09:00:00"
+  - expect:
+      name: 통화 기록이 없으므로 전화를 권하고 한 번 알린다. 근거로 그때의 대화를 붙인다
+      checks: {fired_min: 1}
+      proposals: {person: p_mom, kind: contact, status_in: [PROPOSED, READY], count: 1, contains_any: [전화], source_kinds: [conversation]}
+      notifications: {sent: 1, stages: [new]}
+
+  - note: 사용자가 전화를 건다
+  - call: {room: 엄마, from: me, minutes: 14}
+  - advance: {minutes: 3}
+  - expect:
+      name: 통화 기록을 보고 제안을 끝낸다. 추가 알림은 없다
+      proposals: {person: p_mom, kind: contact, status_in: [RESOLVED], count: 1}
+      notifications: {sent: 1}

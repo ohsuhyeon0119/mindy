@@ -1,0 +1,8 @@
+{
+  "send_enabled": false,
+  "safe_mode": "strict",
+  "read_any": false,
+  "send_any": false,
+  "files": false,
+  "rooms": {}
+}

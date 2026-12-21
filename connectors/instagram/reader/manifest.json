@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Thoughtful Instagram Reader",
+  "version": "0.1.0",
+  "description": "Read-only: copies DMs you have already read and stories you have fully seen to a local folder.",
+  "permissions": ["scripting", "storage", "alarms"],
+  "host_permissions": ["https://www.instagram.com/*", "http://127.0.0.1:47815/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "Thoughtful Instagram Reader" },
+  "content_scripts": [{
+    "matches": ["https://www.instagram.com/*"],
+    "js": ["content/readonly.js", "content/policy.js", "content/screen.js", "content/stories.js", "content/sync.js"],
+    "run_at": "document_idle"
+  }]
+}

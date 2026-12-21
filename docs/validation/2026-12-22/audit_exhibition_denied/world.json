@@ -1,0 +1,35 @@
+{
+  "listings": [
+    {
+      "id": "exhibition_1",
+      "title": "겨울 전시",
+      "body": "12월 20일 오후 두 시에 열리는 전시다.",
+      "date": "2026-12-20T14:00",
+      "venue": "전시장",
+      "prices": {
+        "일반": 12000
+      },
+      "stock": {
+        "일반": 10
+      },
+      "published": true
+    }
+  ],
+  "web": [],
+  "places": [],
+  "calendar": [],
+  "holds": [
+    {
+      "hold_id": "hold_ac0a40",
+      "listing_id": "exhibition_1",
+      "title": "겨울 전시",
+      "date": "2026-12-20T14:00",
+      "option": "일반",
+      "quantity": 2,
+      "unit_price": 12000,
+      "total": 24000,
+      "status": "HELD"
+    }
+  ],
+  "bookings": []
+}

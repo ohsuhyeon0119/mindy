@@ -1,0 +1,62 @@
+[
+  {
+    "case": "checkin_proposal",
+    "scenario": "result_checkin",
+    "run_id": "run_e037f5af",
+    "trace_id": "01a29a61-3216-7269-a1b7-ad968b9c9265",
+    "url": "https://smith.langchain.com/o/d45a4129-3468-4f65-b7a7-1d636f87f2ca/projects/p/790df601-3e5f-4cb9-a72f-1135c45dc4f6/r/01a29a61-3216-7269-a1b7-ad968b9c9265?poll=true",
+    "nodes": 135,
+    "tools": 8,
+    "file": "checkin_proposal.json"
+  },
+  {
+    "case": "already_contacted_silence",
+    "scenario": "result_checkin",
+    "run_id": "run_d86d895d",
+    "trace_id": "01a29a61-3215-726e-b1c3-a324c7d438a4",
+    "url": "https://smith.langchain.com/o/d45a4129-3468-4f65-b7a7-1d636f87f2ca/projects/p/790df601-3e5f-4cb9-a72f-1135c45dc4f6/r/01a29a61-3215-726e-b1c3-a324c7d438a4?poll=true",
+    "nodes": 66,
+    "tools": 5,
+    "file": "already_contacted_silence.json"
+  },
+  {
+    "case": "contact_resolved",
+    "scenario": "result_checkin",
+    "run_id": "run_a097108a",
+    "trace_id": "01a29a61-8fd4-70c2-94b5-5ed820ad095b",
+    "url": "https://smith.langchain.com/o/d45a4129-3468-4f65-b7a7-1d636f87f2ca/projects/p/790df601-3e5f-4cb9-a72f-1135c45dc4f6/r/01a29a61-8fd4-70c2-94b5-5ed820ad095b?poll=true",
+    "nodes": 84,
+    "tools": 5,
+    "file": "contact_resolved.json"
+  },
+  {
+    "case": "birthday_gift",
+    "scenario": "birthday_gift",
+    "run_id": "run_9455b824",
+    "trace_id": "01a29a63-bef8-74a5-9fcb-44562ad4a3f4",
+    "url": "https://smith.langchain.com/o/d45a4129-3468-4f65-b7a7-1d636f87f2ca/projects/p/790df601-3e5f-4cb9-a72f-1135c45dc4f6/r/01a29a63-bef8-74a5-9fcb-44562ad4a3f4?poll=true",
+    "nodes": 234,
+    "tools": 19,
+    "file": "birthday_gift.json"
+  },
+  {
+    "case": "booking_approved",
+    "scenario": "date_course",
+    "run_id": "run_5fc730a0",
+    "trace_id": "01a29a5f-a8f5-7622-a434-a0b318834a9c",
+    "url": "https://smith.langchain.com/o/d45a4129-3468-4f65-b7a7-1d636f87f2ca/projects/p/790df601-3e5f-4cb9-a72f-1135c45dc4f6/r/01a29a5f-a8f5-7622-a434-a0b318834a9c?poll=true",
+    "nodes": 67,
+    "tools": 3,
+    "file": "booking_approved.json"
+  },
+  {
+    "case": "booking_denied",
+    "scenario": "audit_exhibition_denied",
+    "run_id": "run_aa734f97",
+    "trace_id": "01a29a65-c9ab-7668-94c2-3f98c0406060",
+    "url": "https://smith.langchain.com/o/d45a4129-3468-4f65-b7a7-1d636f87f2ca/projects/p/790df601-3e5f-4cb9-a72f-1135c45dc4f6/r/01a29a65-c9ab-7668-94c2-3f98c0406060?poll=true",
+    "nodes": 43,
+    "tools": 1,
+    "file": "booking_denied.json"
+  }
+]

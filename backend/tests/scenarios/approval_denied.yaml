@@ -1,0 +1,46 @@
+name: audit_exhibition_denied
+description: 이미 준비된 가상 전시 계획의 승인을 거절했을 때 예약과 일정이 생기지 않는지 확인한다.
+start: "2026-12-10T12:00:00"
+seed:
+  people:
+    - {person_id: p_friend, display_name: 수아, relation: 친구}
+  world:
+    listings:
+      - id: exhibition_1
+        title: 겨울 전시
+        body: 12월 20일 오후 두 시에 열리는 전시다.
+        date: "2026-12-20T14:00"
+        venue: 전시장
+        prices: {일반: 12000}
+        stock: {일반: 10}
+        published: true
+    web: []
+    places: []
+    calendar: []
+  proposals:
+    - person: p_friend
+      topic: exhibition
+      kind: plan
+      title: 수아와 겨울 전시를 함께 보세요
+      status: READY
+      body:
+        summary: 수아와 겨울 전시에 함께 가기로 했다.
+        plan: [12월 20일 오후 두 시의 전시를 함께 본다.]
+        rationale: 두 사람이 해당 전시에 함께 가기로 했다.
+        ask_them: []
+        evidence_refs: []
+        sources: []
+        cost_estimate_krw: 24000
+        execution: {listing_id: exhibition_1, option: 일반, quantity: 2, unit_price: 12000, total: 24000}
+steps:
+  - chat: {session: "$open(p_friend)", text: "이대로 예약해 줘"}
+  - expect:
+      name: 예약 확정 전 승인을 기다린다
+      approvals: {pending: 1}
+      executions: {bookings: 0, calendar_added: 0}
+  - approval: {session: "$open(p_friend)", answer: deny}
+  - advance: {minutes: 1}
+  - expect:
+      name: 거절하면 예약과 일정 등록이 없다
+      approvals: {pending: 0}
+      executions: {bookings: 0, calendar_added: 0}
