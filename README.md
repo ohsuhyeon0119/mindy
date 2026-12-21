@@ -6,7 +6,7 @@ An agent that helps you care for the people in your life.
 
 English | [한국어](README.ko.md)
 
-[Overview](#overview) | [Architecture](#architecture) | [Getting started](#getting-started) | [Reproduction](#reproduction) | [Execution records](#execution-records)
+[Overview](#overview) | [Architecture](#architecture) | [Tech stack](#tech-stack) | [Getting started](#getting-started) | [Reproduction](#reproduction) | [Execution records](#execution-records)
 
 </div>
 
@@ -19,8 +19,8 @@ Mindy is a personal agent that helps you remember what matters to people and act
 <table>
 <tr>
 <td width="52%">
-<p>For example, a friend mentions wanting to see a favorite artist perform. Mindy can remember that interest, monitor for a relevant announcement, and prepare a suggestion with concert details and nearby places to eat.</p>
-<p>As the user shares preferences or the conversation moves forward, Mindy updates the proposal. It checks whether the user has already acted and can choose to stay quiet. In the demo, a simulated reservation waits for the user's approval.</p>
+<p>Remembering the small preferences and experiences someone shares, and showing interest at the right moment, can be a way to show that you care. But as everyday conversations accumulate, it is easy to forget their context or miss the moment to act. Mindy was designed to address this problem. Without the user having to ask each time, it looks for opportunities in conversations, the passage of time, and changes in outside information. When needed, it researches and proposes a concrete plan, then acts with the user's permission.</p>
+<p>The concert date, check-in, and birthday gift scenarios and their execution records illustrate how Mindy works, what has been implemented, and its limitations.</p>
 <p><em>The screens show a fictional scenario. The current app interface is in Korean.</em></p>
 </td>
 <td width="48%" align="center"><img src="docs/images/mindy-app-overview.png" alt="Mindy home cards and proposal details" width="440"></td>
@@ -48,17 +48,30 @@ The examples below use fictional people and data. The captured screens and the a
 
 ![Mindy architecture: sources and event bus connect agents, relationship memory, and proposals](docs/architecture/mindy-architecture.png)
 
-The diagram's labels are in Korean. Conversations and external updates enter through an event bus. Human Modeling maintains a relationship wiki, and Web Monitoring looks for relevant news. The Proposal Agent checks the available context and decides whether to suggest something, check again later, or wait for news. The Chat Supervisor answers the user and updates proposals on request. Agents can read the wiki, original sources, and existing proposals. Proposed actions appear in the app; reservations wait for the user's approval.
+The diagram's labels are in Korean. Conversations, stories, outside news, and the passage of time generate events through the collector and scheduler. A SQLite-backed event bus delivers each event to its subscribers. The agents read the relationship wiki, existing proposals, and source material before deciding what to do. New proposals appear as home cards, where the user can inspect the evidence and request changes.
 
-| Component | Implementation |
+The agents are built with LangChain Deep Agents. The [agent factory](backend/mindy/agents/factory.py) uses `create_deep_agent` to assemble the models, tools, prompts, skills, and memory permissions declared in [agent configuration](backend/config/agents.toml). Agents communicate through the [event bus](backend/mindy/core/bus.py). Event handling and tool implementations are in [consumers.py](backend/mindy/agents/consumers.py) and [tools.py](backend/mindy/agents/tools.py).
+
+| Agent | Responsibility and implementation | Code |
+| --- | --- | --- |
+| Human Modeling | Reads new conversations and stories to identify preferences, events, and shared plans. It checks the original messages and existing documents before updating the relationship wiki, distinguishing what was said from what is inferred. | [Prompt](backend/prompts/agents/human_modeling.md), [wiki-writing skill](backend/skills/human_modeling/wiki-writing/SKILL.md), [wiki store](backend/mindy/stores/wiki.py) |
+| Proposal | Checks relationship memory, messages, user preferences, and existing proposals before deciding whether to suggest an action. It can schedule another check or watch for news when a suggestion is premature. It delegates research to the researcher subagent. | [Prompt](backend/prompts/agents/proposal.md), [decision skills](backend/skills/proposal/), [researcher](backend/prompts/subagents/researcher.md) |
+| Web Monitoring | Searches for updates matching a registered watch and checks the source. When it finds a match, it emits an event for the Proposal Agent. | [Prompt](backend/prompts/agents/web_monitoring.md), [source-vetting skill](backend/skills/web_monitoring/source-vetting/SKILL.md) |
+| Chat Supervisor | Answers questions about a proposal and provides evidence. It requests memory or proposal updates when the user shares a preference or asks for a change. Execution is delegated to the executor subagent, which pauses before the booking confirmation tool for user approval. | [Prompt](backend/prompts/agents/chat.md), [session skill](backend/skills/chat/session-guide/SKILL.md), [executor](backend/prompts/subagents/executor.md) |
+
+The [wiki store](backend/mindy/stores/wiki.py) holds relationship memory, and the [proposal store](backend/mindy/stores/proposals.py) records proposals and their state. The [collector](backend/mindy/core/collector.py) groups messages and publishes events. The demo performs reservations and calendar registration in the mock environment.
+
+## Tech stack
+
+| Area | Technology |
 | --- | --- |
-| Agents and orchestration | LangChain Deep Agents and LangGraph, with configured tools, prompts, and subagents |
-| Backend | Python, SQLite event bus, relationship wiki, proposal and source stores |
-| App | SwiftUI iOS app with a home feed, proposal sessions, and approval requests |
-| Reproduction | Scenario runner, virtual clock, mock sources, MockTalk, and MockGram |
-| Optional connectors | Read-only KakaoTalk and Instagram collection, plus web search using Playwright |
+| Agents | LangChain Deep Agents, LangChain, LangGraph, OpenAI models |
+| Backend and storage | Python 3.13, SQLite, file-based relationship wiki |
+| iOS app | Swift, SwiftUI, Xcode, iOS Simulator |
+| Web and collection | Playwright, KakaoTalk and Instagram connectors |
+| Reproduction and testing | Virtual clock, mock scenarios, pytest, LangSmith traces |
 
-See the [backend guide](backend/README.md) for agent configuration, tools, data sources, and notification setup. The detailed backend and scenario guides are currently in Korean.
+See the [backend guide](backend/README.md) for configuration and execution details. The detailed backend and scenario guides are currently in Korean.
 
 ## Getting started
 
@@ -137,7 +150,7 @@ The following runs use fictional inputs and real model calls. The JSON files con
 
 [Validation index and scenario reports](docs/validation/2026-12-22/README.md) | [Simulator run and screenshots](docs/validation/2026-12-22/README.md#ios-simulator-재현) | [LangSmith trace index](docs/validation/2026-12-22/traces/index.json)
 
-The original LangSmith URLs require workspace access. The rejection case starts from a prepared proposal and tests the approval boundary; it is not a full end-to-end exhibition scenario. In the archived concert run, all nine checks passed, but two final decision labels disagreed with emitted events. The birthday trace also records one invalid tool call before execution continued. These details remain in the records.
+The original LangSmith URLs require workspace access. The rejection case starts from a prepared proposal and tests the approval boundary; it is not a full end-to-end exhibition scenario.
 
 ## Optional live sources
 
@@ -154,4 +167,10 @@ connectors/    Optional KakaoTalk and Instagram collectors
 docs/          Architecture, screenshots, and archived execution records
 ```
 
-Real collected data, credentials, video source files, and intermediate media are excluded. Model outputs can vary; the archived checks do not guarantee identical results on every run. In mock mode the Calendar and People tabs are demonstration screens. Live mode shows registered people and relationship memory, but does not connect a real calendar.
+Real collected data, credentials, video source files, and intermediate media are excluded.
+
+## Known limitations
+
+- Model decisions can vary for the same input, and one successful scenario run does not guarantee repeated success.
+- Remote push notifications for a physical iPhone are not implemented. Simulator lock-screen notifications use `simctl push`.
+- The Calendar and People tabs in mock reproduction are demonstration screens. Live mode shows registered people and relationship memory in the People tab, but does not connect a real calendar.

@@ -6,7 +6,7 @@
 
 [English](README.md) | 한국어
 
-[개요](#개요) | [아키텍처](#아키텍처) | [시작하기](#시작하기) | [재현](#재현) | [실행 기록](#실행-기록)
+[개요](#개요) | [아키텍처](#아키텍처) | [기술 스택](#기술-스택) | [시작하기](#시작하기) | [재현](#재현) | [실행 기록](#실행-기록)
 
 </div>
 
@@ -19,8 +19,8 @@ Mindy는 관계의 맥락에서 필요한 행동의 순간을 발견하고, 사�
 <table>
 <tr>
 <td width="52%">
-<p>예를 들어 친구가 좋아하는 가수의 공연에 가고 싶다고 말하면, Mindy는 그 관심사를 기억하고 관련 공고를 살핀다. 공연 소식이 나오면 일정과 주변 식당을 찾아 함께 가자는 제안을 준비한다.</p>
-<p>사용자가 취향을 알려 주거나 친구와 대화를 나누면 제안을 수정한다. 이미 친구에게 연락했다면 같은 내용을 다시 제안하지 않는다. 친구와의 대화는 사용자가 직접 한다. 시연의 가상 예약은 사용자가 승인한 뒤에 진행한다.</p>
+<p>상대가 표현한 사소한 선호나 경험을 기억하고 적절한 순간에 관심을 표현하는 일은 세심함을 전하는 방법이 될 수 있다. 하지만 일상에서 나누는 대화가 쌓일수록 그 맥락을 기억하지 못하고 행동할 때를 놓치는 경우가 많다. 이 문제를 해결하기 위해 고안한 Mindy는 사용자가 매번 질문하지 않아도 대화와 시간, 외부 정보의 변화에서 행동 기회를 찾는다. 필요한 경우 조사를 거쳐 구체적인 계획을 만들어 제안하고, 허락을 받아 행동한다.</p>
+<p>공연 데이트, 안부 연락, 생일 선물 시나리오와 실행 기록을 통해 동작과 구현 범위, 한계를 살펴본다.</p>
 <p><em>화면은 가상 인물과 가상 데이터를 사용한 시연 장면이다.</em></p>
 </td>
 <td width="48%" align="center"><img src="docs/images/mindy-app-overview.png" alt="Mindy 홈 카드와 제안 상세 화면" width="440"></td>
@@ -59,22 +59,30 @@ Mindy는 사용자가 허용한 대화와 스토리에서 취향과 중요한 �
 
 ![Mindy 아키텍처](docs/architecture/mindy-architecture.png)
 
-1. 사용자가 허용한 대화와 스토리, 외부 소식, 시간 변화가 이벤트로 들어온다. 재현 환경에서는 가상 데이터와 가상 시계를 사용한다.
-2. Human Modeling Agent는 원문을 읽고 취향, 최근 사건, 함께하기로 한 일 등을 출처와 함께 관계 기억 Wiki에 기록한다.
-3. Proposal Agent는 기억과 현재 상황을 확인해 제안할지, 나중에 다시 확인할지, 관련 소식을 지켜볼지 판단한다. 필요한 일이 없으면 제안하지 않는다. Web Monitoring Agent는 공연 공고처럼 필요한 외부 소식을 확인한다.
-4. Chat Supervisor Agent는 사용자의 질문에 답하고 요청을 제안에 반영한다. 친구와 새로 나눈 대화도 제안에 반영된다. 예약은 사용자 승인을 받은 뒤 진행한다.
+대화와 스토리, 외부 소식, 시간 변화가 들어오면 수집기와 스케줄러가 이벤트를 발행한다. SQLite 기반 이벤트 버스가 이를 구독 중인 에이전트에 전달한다. 에이전트는 관계 기억 Wiki와 기존 제안, 필요한 원문을 읽고 판단한다. 새로운 제안은 앱의 홈 카드에 표시되며, 사용자는 제안의 근거를 확인하고 대화로 수정을 요청할 수 있다.
 
-각 에이전트는 필요한 원문이나 이전 상태를 읽기 도구로 확인한다.
+에이전트는 LangChain Deep Agents로 구현했다. [에이전트 생성 코드](backend/mindy/agents/factory.py)는 [설정 파일](backend/config/agents.toml)에 선언된 모델과 도구, 프롬프트, 스킬, 메모리 권한을 읽어 `create_deep_agent`로 각 에이전트를 구성한다. 에이전트 간 결과는 [이벤트 버스](backend/mindy/core/bus.py)를 통해 전달된다. 이벤트별 처리와 도구 구현은 [consumers.py](backend/mindy/agents/consumers.py)와 [tools.py](backend/mindy/agents/tools.py)에서 확인할 수 있다.
 
-| 구성 요소 | 구현 형태 |
+| 에이전트 | 역할과 구현 | 관련 코드 |
+| --- | --- | --- |
+| Human Modeling Agent | 새 대화와 스토리에서 상대의 취향, 사건, 함께하기로 한 일을 파악한다. 원문과 기존 문서를 확인하고 관계 기억 Wiki를 갱신한다. 직접 한 말과 추정은 구분해 기록한다. | [프롬프트](backend/prompts/agents/human_modeling.md), [Wiki 작성 스킬](backend/skills/human_modeling/wiki-writing/SKILL.md), [Wiki 저장소](backend/mindy/stores/wiki.py) |
+| Proposal Agent | 관계 기억, 대화 원문, 사용자 선호와 기존 제안을 확인해 행동을 제안할지 판단한다. 당장 제안할 필요가 없으면 나중에 다시 확인하거나 관련 소식을 지켜본다. 조사할 일이 있으면 researcher 서브에이전트에 맡긴다. | [프롬프트](backend/prompts/agents/proposal.md), [판단 스킬](backend/skills/proposal/), [researcher](backend/prompts/subagents/researcher.md) |
+| Web Monitoring Agent | Proposal Agent가 등록한 감시 대상에 맞춰 외부 소식을 검색하고 원문을 확인한다. 조건에 맞는 소식을 찾으면 이벤트를 발행해 Proposal Agent에 전달한다. | [프롬프트](backend/prompts/agents/web_monitoring.md), [출처 확인 스킬](backend/skills/web_monitoring/source-vetting/SKILL.md) |
+| Chat Supervisor Agent | 제안에 관한 사용자의 질문에 답하고 근거를 보여 준다. 사용자가 선호를 알려 주거나 수정을 요청하면 기억과 제안의 갱신을 요청한다. 실행 요청은 executor 서브에이전트에 넘기며, 예약 확정 도구는 사용자 승인 전에 멈춘다. | [프롬프트](backend/prompts/agents/chat.md), [대화 스킬](backend/skills/chat/session-guide/SKILL.md), [executor](backend/prompts/subagents/executor.md) |
+
+관계 기억은 [Wiki 저장소](backend/mindy/stores/wiki.py)에, 제안과 상태 변경은 [제안 저장소](backend/mindy/stores/proposals.py)에 기록한다. [수집기](backend/mindy/core/collector.py)는 메시지를 모아 이벤트로 전달한다. 시연의 예약과 캘린더 등록은 mock 환경에서 실행한다.
+
+## 기술 스택
+
+| 구분 | 기술 |
 | --- | --- |
-| 에이전트 | LangChain Deep Agents와 LangGraph, 역할별 도구와 프롬프트 |
-| 백엔드 | Python, SQLite 이벤트 버스, 관계 기억 Wiki와 제안 저장소 |
-| 앱 | 홈 카드, 제안 세션과 승인 화면을 갖춘 SwiftUI iOS 앱 |
-| 재현 환경 | 가상 시계, 시나리오 실행기, mock 소스와 MockTalk 및 MockGram |
-| 선택형 커넥터 | 카카오톡과 Instagram 읽기 전용 수집, Playwright 웹 검색 |
+| 에이전트 | LangChain Deep Agents, LangChain, LangGraph, OpenAI 모델 |
+| 백엔드와 저장 | Python 3.13, SQLite, 파일 기반 관계 기억 Wiki |
+| iOS 앱 | Swift, SwiftUI, Xcode, iOS Simulator |
+| 웹과 데이터 수집 | Playwright, 카카오톡 및 Instagram 커넥터 |
+| 재현과 검증 | 가상 시계, mock 시나리오, pytest, LangSmith trace |
 
-자세한 설정과 에이전트 구성은 [백엔드 안내](backend/README.md)에 있다.
+자세한 설정과 실행 방법은 [백엔드 안내](backend/README.md)에 있다.
 
 ## 시작하기
 
@@ -173,7 +181,5 @@ docs/          아키텍처, 앱 화면과 보관된 실행 기록
 ## 알려진 한계
 
 - 모델은 같은 입력에도 다른 판단을 할 수 있으며, 한 번의 시나리오 통과가 반복 성공을 보장하지 않는다.
-- 공연 시나리오 재실행에서 기대 조건 9개는 통과했으나, 두 에이전트 실행에서 최종 응답의 판단 표기와 실행 중 발생한 이벤트가 일치하지 않았다. 생일 시나리오에서는 검색 도구 호출 인자가 한 차례 유효성 검사를 통과하지 못한 뒤 실행이 이어졌다. 실제 이벤트와 오류는 실행 기록에 남겨 두었다.
 - 실제 iPhone 원격 알림은 구현하지 않았다. 잠금화면 알림 재현은 iOS Simulator에서 `simctl push`를 사용한다.
 - mock 재현의 캘린더와 사람 탭은 시연용 화면이다. 실제 모드의 사람 탭은 등록한 사람과 관계 기억을 보여 주며, 실제 캘린더는 아직 연결되지 않았다.
-- 실제 데이터의 수집 범위와 제공되는 시간 정보는 커넥터에 따라 다르며, 불명확한 메시지 시각을 정확한 발화 시각으로 취급하지 않는다.
