@@ -2,7 +2,7 @@
 
 # Mindy
 
-**An agent that helps people care for the people in their lives.**
+An agent that helps you care for the people in your life.
 
 English | [한국어](README.ko.md)
 
@@ -14,13 +14,13 @@ English | [한국어](README.ko.md)
 
 ## Overview
 
-Mindy is a personal agent that finds moments to care for a relationship and prepares practical next steps for the user. It remembers what people mention in conversations and stories, notices relevant changes or approaching dates, and proposes actions when they could be helpful. The user decides what to do and speaks to the other person directly.
+Mindy is a personal agent that helps you remember what matters to people and act on it. It keeps track of details from conversations and stories, watches for relevant news or dates, and suggests what you could do next. You decide what to do and speak to the other person yourself.
 
 <table>
 <tr>
 <td width="52%">
 <p>For example, a friend mentions wanting to see a favorite artist perform. Mindy can remember that interest, monitor for a relevant announcement, and prepare a suggestion with concert details and nearby places to eat.</p>
-<p>As the user shares preferences or the conversation moves forward, Mindy updates the proposal. It checks whether the user has already acted and can choose to stay quiet. An action such as a reservation waits for approval.</p>
+<p>As the user shares preferences or the conversation moves forward, Mindy updates the proposal. It checks whether the user has already acted and can choose to stay quiet. In the demo, a simulated reservation waits for the user's approval.</p>
 <p><em>The screens show a fictional scenario. The current app interface is in Korean.</em></p>
 </td>
 <td width="48%" align="center"><img src="docs/images/mindy-app-overview.png" alt="Mindy home cards and proposal details" width="440"></td>
@@ -33,10 +33,10 @@ Demo video: <!-- Add YouTube URL here -->
 
 ## What Mindy does
 
-- **Remembers context:** keeps a relationship wiki with preferences, important events, and plans found in permitted conversations and stories.
-- **Finds the right moment:** considers new messages, passing time, and external updates without waiting for an explicit request.
-- **Prepares a useful proposal:** researches relevant information and explains the trigger and supporting evidence.
-- **Adapts and exercises restraint:** revises a proposal when preferences or conversations change, avoids duplicate interventions, and waits for approval before an external action.
+- Keeps a relationship wiki with preferences, important events, and plans from conversations and stories the user has allowed it to read.
+- Checks new messages, dates, and external updates without waiting for the user to ask.
+- Looks up relevant information and explains why it made a suggestion.
+- Updates suggestions as conversations or preferences change, avoids duplicates, and waits for approval before taking an external action.
 
 The examples below use fictional people and data. The captured screens and the archived validation runs were produced separately.
 
@@ -48,7 +48,7 @@ The examples below use fictional people and data. The captured screens and the a
 
 ![Mindy architecture: sources and event bus connect agents, relationship memory, and proposals](docs/architecture/mindy-architecture.png)
 
-The diagram's labels are in Korean. Sources send conversation and external updates through an event bus. Human Modeling maintains a relationship wiki; Web Monitoring checks for relevant external information; the Proposal Agent decides whether to propose, wait, monitor, or stay silent; and the Chat Supervisor handles user requests and adjustments. Agents read the wiki, source material, and existing proposals as needed. Proposals appear in the app, while actions requiring approval stop at the approval boundary.
+The diagram's labels are in Korean. Conversations and external updates enter through an event bus. Human Modeling maintains a relationship wiki, and Web Monitoring looks for relevant news. The Proposal Agent checks the available context and decides whether to suggest something, check again later, or wait for news. The Chat Supervisor answers the user and updates proposals on request. Agents can read the wiki, original sources, and existing proposals. Proposed actions appear in the app; reservations wait for the user's approval.
 
 | Component | Implementation |
 | --- | --- |
@@ -56,7 +56,7 @@ The diagram's labels are in Korean. Sources send conversation and external updat
 | Backend | Python, SQLite event bus, relationship wiki, proposal and source stores |
 | App | SwiftUI iOS app with a home feed, proposal sessions, and approval requests |
 | Reproduction | Scenario runner, virtual clock, mock sources, MockTalk, and MockGram |
-| Optional connectors | Read-only KakaoTalk and Instagram collection, plus a Playwright web information source |
+| Optional connectors | Read-only KakaoTalk and Instagram collection, plus web search using Playwright |
 
 See the [backend guide](backend/README.md) for agent configuration, tools, data sources, and notification setup. The detailed backend and scenario guides are currently in Korean.
 
@@ -120,7 +120,7 @@ The runner writes its report to `backend/data/runs/<scenario>/report.md`, includ
    For stories, build `ios/MockGram/MockGram.xcodeproj` and supply the same `-mockServer` argument. Without the server argument, Mindy uses its own mock data instead of the running console.
 4. Follow the scenario in the console and inspect the home card, session, evidence, and approval screen in Mindy. The [iOS guide](backend/README.md#ios-앱과-함께-돌리기) includes Simulator lock-screen notification setup.
 
-Reloading a scenario clears `backend/data/runs/console`. The reservation and browser playback in the demo use a simulated world; they do not place a real order or payment.
+Reloading a scenario clears `backend/data/runs/console`. The demo's reservation and browser playback use mock data; they do not place a real order or payment.
 
 ## Execution records
 
@@ -141,7 +141,7 @@ The original LangSmith URLs require workspace access. The rejection case starts 
 
 ## Optional live sources
 
-Mock reproduction remains isolated from live connector settings. To configure live sources, run `uv run python -m mindy.live setup` from `backend/`, then `uv run python -m mindy.live serve`. See the [live connector setup](backend/README.md#선택-사항-실제-수집-파일과-브라우저-정보원), [KakaoTalk connector](connectors/kakao/README.md), and [Instagram connector](connectors/instagram/README.md).
+Mock reproduction remains isolated from live connector settings. To configure live sources, run `uv run python -m mindy.live setup` from `backend/`, then `uv run python -m mindy.live serve`. See the [live connector setup](backend/README.md#선택-사항-실제-대화-수집과-웹-검색), [KakaoTalk connector](connectors/kakao/README.md), and [Instagram connector](connectors/instagram/README.md).
 
 The KakaoTalk connector was checked against the user's own chat through backend ingestion. Previously saved Instagram DMs and stories were checked through ingestion; fetching new account data was not validated in that run. The Playwright adapter was tested entering a query and reading results on a public website. Live-site behavior depends on the account, site, and configuration. Actual ticket purchase, payment, calendar integration, and real iPhone push notifications are not implemented.
 
