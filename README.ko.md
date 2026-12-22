@@ -91,7 +91,10 @@ mock 재현에는 실제 계정이나 개인정보가 필요 없다. 시나리�
 ```bash
 git clone https://github.com/ohsuhyeon0119/mindy.git
 cd mindy
+git checkout submission-2026-12-22
 ```
+
+제출 기준 커밋은 `submission-2026-12-22` 태그로 고정했다. 실제 커밋 해시는 `git rev-parse submission-2026-12-22`로 확인할 수 있다.
 
 1. 저장소 루트의 `.env`에 자신의 키를 설정한다. `OPENAI_API_KEY`, `LANGSMITH_API_KEY`라는 이름도 인식한다. 파일을 공유하거나 저장소에 올리지 않는다.
 

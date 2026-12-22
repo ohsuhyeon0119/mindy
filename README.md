@@ -91,7 +91,10 @@ Requirements: Python 3.13, [uv](https://docs.astral.sh/uv/), and an OpenAI API k
 ```bash
 git clone https://github.com/ohsuhyeon0119/mindy.git
 cd mindy
+git checkout submission-2026-12-22
 ```
+
+The submitted commit is pinned by the `submission-2026-12-22` tag. Run `git rev-parse submission-2026-12-22` to see its hash.
 
 Create a `.env` file in the repository root. The names `OPENAI_API_KEY` and `LANGSMITH_API_KEY` are also recognized. Do not share it or commit it to the repository.
 
