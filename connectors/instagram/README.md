@@ -1,9 +1,13 @@
 # Instagram Chat Downloader & DM Export
 
+English | [한국어](README.ko.md)
+
+This document describes the included Instagram DM export extension. Mindy live collection uses the separate `reader/` extension and local receiver; see the [Mindy live setup](../../backend/README.md#optional-live-conversation-collection-and-web-search).
+
 Download an Instagram conversation as PDF, plain text, HTML, CSV, JSON, or Markdown. The Chrome and Firefox extension uses your existing Instagram session and creates each export locally in the browser.
 
 <p align="center">
-  <img src="screenshots/promo-marquee.png" alt="Instagram Chat Downloader and DM Export" width="700" />
+  <img src="https://raw.githubusercontent.com/rohanbalkondekar/instagram-dm-extractor/main/screenshots/promo-marquee.png" alt="Instagram Chat Downloader and DM Export" width="700" />
 </p>
 
 <p align="center">
@@ -42,12 +46,12 @@ Download an Instagram conversation as PDF, plain text, HTML, CSV, JSON, or Markd
 
 <table>
   <tr>
-    <td align="center"><img src="screenshots/screenshot-ready.png" width="400" /><br /><em>Open a DM and click Extract</em></td>
-    <td align="center"><img src="screenshots/screenshot-datefilter.png" width="400" /><br /><em>Filter by custom date range</em></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/rohanbalkondekar/instagram-dm-extractor/main/screenshots/screenshot-ready.png" width="400" /><br /><em>Open a DM and click Extract</em></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/rohanbalkondekar/instagram-dm-extractor/main/screenshots/screenshot-datefilter.png" width="400" /><br /><em>Filter by custom date range</em></td>
   </tr>
   <tr>
-    <td align="center"><img src="screenshots/screenshot-extracting.png" width="400" /><br /><em>Live progress tracking</em></td>
-    <td align="center"><img src="screenshots/screenshot-complete.png" width="400" /><br /><em>Conversation stats and export</em></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/rohanbalkondekar/instagram-dm-extractor/main/screenshots/screenshot-extracting.png" width="400" /><br /><em>Live progress tracking</em></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/rohanbalkondekar/instagram-dm-extractor/main/screenshots/screenshot-complete.png" width="400" /><br /><em>Conversation stats and export</em></td>
   </tr>
 </table>
 

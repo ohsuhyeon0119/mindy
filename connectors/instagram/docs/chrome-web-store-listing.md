@@ -1,5 +1,7 @@
 # Chrome Web Store listing
 
+English | [한국어](chrome-web-store-listing.ko.md)
+
 ## Name
 
 Instagram Chat Downloader & DM Export

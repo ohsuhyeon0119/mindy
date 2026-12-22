@@ -1,5 +1,7 @@
 # Privacy Policy
 
+English | [한국어](PRIVACY.ko.md)
+
 **Instagram Chat Downloader & DM Export**
 
 **Effective date:** August 21, 2026

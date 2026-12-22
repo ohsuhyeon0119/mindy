@@ -1,5 +1,7 @@
 # Instagram DM Chat Extractor v2 - Design & Requirements Document
 
+English | [한국어](design-doc.ko.md)
+
 ## Context
 
 The extension extracts Instagram DM chats and downloads them as JSON/MD. v1 is functional but bare-bones: numeric thread IDs instead of names, no date filtering, and minimal post-extraction stats. v2 adds real insight into conversations.

@@ -6,7 +6,7 @@ An agent that helps you care for the people in your life.
 
 English | [한국어](README.ko.md)
 
-[Overview](#overview) | [Architecture](#architecture) | [Tech stack](#tech-stack) | [Getting started](#getting-started) | [Reproduction](#reproduction) | [Execution records](#execution-records)
+[Overview](#overview) | [Architecture](#architecture) | [Tech stack](#tech-stack) | [Getting started](#getting-started) | [Reproduction](#reproduction) | [Evaluation and validation](#evaluation-and-validation) | [Execution records](#execution-records)
 
 </div>
 
@@ -14,7 +14,7 @@ English | [한국어](README.ko.md)
 
 ## Overview
 
-Mindy is a personal agent that helps you remember what matters to people and act on it. It keeps track of details from conversations and stories, watches for relevant news or dates, and suggests what you could do next. You decide what to do and speak to the other person yourself.
+Mindy is a personal agent that finds moments to act in the context of a relationship, and prepares and suggests next steps the user can take themselves.
 
 <table>
 <tr>
@@ -31,18 +31,29 @@ Mindy was built by team 지구최강에이전트 for the LangChain Personal Agen
 
 Demo video: <!-- Add YouTube URL here -->
 
-## What Mindy does
+## The problem
 
-- Keeps a relationship wiki with preferences, important events, and plans from conversations and stories the user has allowed it to read.
-- Checks new messages, dates, and external updates without waiting for the user to ask.
-- Looks up relevant information and explains why it made a suggestion.
-- Updates suggestions as conversations or preferences change, avoids duplicates, and waits for approval before taking an external action.
+It is difficult to keep track of every conversation and date, even when you want to remember a loved one's passing interests or important events. And even when you remember, you may still be unsure when to bring something up or what to prepare.
 
-The examples below use fictional people and data. The captured screens and the archived validation runs were produced separately.
+Mindy remembers preferences and important dates from conversations and stories the user has allowed it to read. When relevant news appears or a date approaches, it considers whether it is time to reach out, then finds and suggests the information needed.
 
-| Conversation | Proposal | Evidence | Approval |
+| Before Mindy | With Mindy |
+| --- | --- |
+| Remember what someone mentioned and search for related news yourself. | Mindy remembers the conversation and alerts you when relevant news appears. |
+| Work out when to reach out and what to prepare. | Mindy suggests actions based on your history together and prepares options to consider. |
+| Rework your plans as the situation changes. | Mindy updates the proposal using your preferences and new conversations. |
+
+## App screens
+
+These app screens use fictional people and data. The execution records below are from separate runs.
+
+| Interest in conversation | Concert proposal | Supporting evidence | Awaiting approval |
 | --- | --- | --- | --- |
-| ![Conversation](docs/screenshots/conversation.png) | ![Proposal](docs/screenshots/proposal.png) | ![Evidence](docs/screenshots/rationale.png) | ![Approval request](docs/screenshots/approval.png) |
+| ![Conversation about a concert](docs/screenshots/conversation.png) | ![Concert proposal](docs/screenshots/proposal.png) | ![Evidence for the proposal](docs/screenshots/rationale.png) | ![Booking approval request](docs/screenshots/approval.png) |
+
+| Friend's story | Birthday gift proposal | Follow-up after a result |
+| --- | --- | --- |
+| ![A friend's story viewed by the user](docs/screenshots/story.png) | ![Birthday gift options](docs/screenshots/birthday.png) | ![Check-in proposal](docs/screenshots/checkin.png) |
 
 ## Architecture
 
@@ -71,11 +82,11 @@ The [wiki store](backend/mindy/stores/wiki.py) holds relationship memory, and th
 | Web and collection | Playwright, KakaoTalk and Instagram connectors |
 | Reproduction and testing | Virtual clock, mock scenarios, pytest, LangSmith traces |
 
-See the [backend guide](backend/README.md) for configuration and execution details. The detailed backend and scenario guides are currently in Korean.
+See the [backend guide](backend/README.md) for configuration and execution details.
 
 ## Getting started
 
-The recommended path uses mock sources. No KakaoTalk or Instagram account is needed. Agent decisions use real model calls, so an OpenAI API key is required, usage is billed, and results can vary between runs. The app, example data, and recorded outputs are currently in Korean.
+Mock reproduction requires no real accounts or personal data. The scenario runner and console use mock sources regardless of live adapter settings. The people, conversations, stories, concerts, restaurants, and bookings are fictional. Agents make real model calls, so API costs apply and results can vary between runs. The app, example data, and recorded outputs are currently in Korean.
 
 Requirements: Python 3.13, [uv](https://docs.astral.sh/uv/), and an OpenAI API key. Viewing the iOS app also requires macOS, Xcode, and an iOS Simulator.
 
@@ -84,7 +95,7 @@ git clone https://github.com/ohsuhyeon0119/mindy.git
 cd mindy
 ```
 
-Create a `.env` file in the repository root:
+Create a `.env` file in the repository root. Do not share it or commit it to the repository.
 
 ```dotenv
 OPEN_API_KEY=your_openai_api_key
@@ -108,8 +119,8 @@ From `backend/`, run one scenario at a time. Each command calls the model:
 
 ```bash
 .venv/bin/python -m mindy.harness.run scenarios/date_course.yaml
-.venv/bin/python -m mindy.harness.run scenarios/result_checkin.yaml
 .venv/bin/python -m mindy.harness.run scenarios/birthday_gift.yaml
+.venv/bin/python -m mindy.harness.run scenarios/result_checkin.yaml
 ```
 
 The runner writes its report to `backend/data/runs/<scenario>/report.md`, including inputs, events, tool calls, decisions, and checks. A rerun clears that scenario's output directory, so copy any results you want to keep first. Do not run two instances of the same scenario simultaneously. See the [scenario guide](backend/scenarios/README.md) for inputs and checks.
@@ -131,13 +142,39 @@ The runner writes its report to `backend/data/runs/<scenario>/report.md`, includ
    ```
 
    For stories, build `ios/MockGram/MockGram.xcodeproj` and supply the same `-mockServer` argument. Without the server argument, Mindy uses its own mock data instead of the running console.
-4. Follow the scenario in the console and inspect the home card, session, evidence, and approval screen in Mindy. The [iOS guide](backend/README.md#ios-앱과-함께-돌리기) includes Simulator lock-screen notification setup.
+4. Follow the scenario in the console and inspect the home card, session, evidence, and approval screen in Mindy. The [iOS guide](backend/README.md#run-with-the-ios-app) includes Simulator lock-screen notification setup.
 
 Reloading a scenario clears `backend/data/runs/console`. The demo's reservation and browser playback use mock data; they do not place a real order or payment.
 
+## Evaluation and validation
+
+We examined whether Mindy helps the user care for people, recognizes useful moments, and follows through in line with the user's choices. The following examples show what we considered important for each area.
+
+### Practical value
+
+Mindy's help goes beyond remembering what someone said. It finds related news and prepares options and questions for the user, reducing the work of turning an interest into an action. In the concert run, it found a Korean announcement for an artist the friend wanted to see and suggested concert and restaurant options. In the birthday run, it prepared gifts matching the friend's running interests and the user's budget. In the check-in run, it identified a time to ask about an interview result. [Concert run](docs/validation/2026-12-22/date_course/report.md) | [Birthday run](docs/validation/2026-12-22/birthday_gift/report.md) | [Check-in run](docs/validation/2026-12-22/result_checkin/report.md)
+
+### Judgment
+
+Instead of notifying on every new detail, Mindy checks whether there is a reason to act and whether the user has already acted. In the concert run, it distinguished a Tokyo concert from the watched Korean announcement. In the check-in run, it did not repeat a suggestion for a friend already contacted; for another friend, it made a suggestion and resolved it after reading their subsequent conversation. This helps surface useful opportunities without interrupting the user about completed tasks. [Concert run](docs/validation/2026-12-22/date_course/report.md) | [Check-in run](docs/validation/2026-12-22/result_checkin/report.md)
+
+### Task completion
+
+Deep Agents read memory and source messages, research what is needed, and prepare a proposal. They then use the user's requests and choices to prepare execution and record the outcome. In the concert run, Mindy remembered the interest, checked the announcement, and revised the plan using the user's preference and the friend's reply. After approval, it completed a simulated booking and calendar entry. This connects an opportunity to steps the user can actually carry out. [Concert run](docs/validation/2026-12-22/date_course/report.md) | [Simulator reproduction](docs/validation/2026-12-22/README.md#ios-simulator-reproduction)
+
+### Personalization
+
+The right suggestion depends on the people involved, their preferences, and what they have already discussed. In the concert run, restaurant options changed to cooked food after the user said they could not eat raw food, and the friend's preference for standing tickets was incorporated. In the birthday run, Mindy combined a user-entered birthday and budget with the friend's running stories. Updating the proposal to fit both people makes the prepared options more useful. [Concert run](docs/validation/2026-12-22/date_course/report.md) | [Birthday run](docs/validation/2026-12-22/birthday_gift/report.md)
+
+### Control and traceability
+
+The user decides what to do and speaks to the other person. Mindy shows the booking target and waits for approval before confirmation; the user can also inspect the evidence and tool calls behind a proposal. In the concert run, the simulated booking and calendar entry followed approval. In a separate exhibition run, rejection produced neither. Automated tests also checked that an earlier approval cannot confirm a changed or stopped request. This keeps the decision with the user and makes it possible to inspect what happened afterward. [Approved trace](docs/validation/2026-12-22/traces/booking_approved.json) | [Rejection trace](docs/validation/2026-12-22/traces/booking_denied.json) | [Approval tests](backend/tests/test_booking_safety.py)
+
+Four real-model scenarios passed 20 state checks. Separately, 56 Python tests and four Instagram connector test groups ran without model calls. See [criterion-by-criterion evaluation](docs/validation/criteria.md) for the cases, and the [validation guide](docs/validation/README.md) for per-test results and reproduction instructions.
+
 ## Execution records
 
-The following runs use fictional inputs and real model calls. The JSON files contain agent inputs and outputs and the tool calls recorded in each LangSmith trace. They are accessible from this public repository without a LangSmith account.
+These runs were performed on December 22, 2026, using fictional inputs and real model calls. The JSON files contain agent inputs and outputs and the tool calls recorded in each LangSmith trace. They are accessible from this public repository without a LangSmith account.
 
 | Case | What happened | Trace |
 | --- | --- | --- |
@@ -148,15 +185,15 @@ The following runs use fictional inputs and real model calls. The JSON files con
 | Approved booking | After approval, Mindy made a simulated concert reservation and calendar entry. | [JSON](docs/validation/2026-12-22/traces/booking_approved.json) |
 | Rejected booking | A rejected exhibition reservation stopped the booking and calendar action. | [JSON](docs/validation/2026-12-22/traces/booking_denied.json) |
 
-[Validation index and scenario reports](docs/validation/2026-12-22/README.md) | [Simulator run and screenshots](docs/validation/2026-12-22/README.md#ios-simulator-재현) | [LangSmith trace index](docs/validation/2026-12-22/traces/index.json)
+[Evaluation of key runs](docs/validation/2026-12-22/evaluation.md) | [Validation index and scenario reports](docs/validation/2026-12-22/README.md) | [Simulator run and screenshots](docs/validation/2026-12-22/README.md#ios-simulator-reproduction) | [LangSmith trace index](docs/validation/2026-12-22/traces/index.json)
 
 The original LangSmith URLs require workspace access. The rejection case starts from a prepared proposal and tests the approval boundary; it is not a full end-to-end exhibition scenario.
 
 ## Optional live sources
 
-Mock reproduction remains isolated from live connector settings. To configure live sources, run `uv run python -m mindy.live setup` from `backend/`, then `uv run python -m mindy.live serve`. See the [live connector setup](backend/README.md#선택-사항-실제-대화-수집과-웹-검색), [KakaoTalk connector](connectors/kakao/README.md), and [Instagram connector](connectors/instagram/README.md).
+Use the mock environment above for hackathon evaluation. With separate setup, Mindy can collect KakaoTalk conversation files, saved Instagram DMs, and stories viewed by the user. It can also read search results and pages from configured websites. Personal data and account settings are excluded from the repository. See [live conversation collection and web search setup](backend/README.md#optional-live-conversation-collection-and-web-search) for configuration and limitations.
 
-The KakaoTalk connector was checked against the user's own chat through backend ingestion. Previously saved Instagram DMs and stories were checked through ingestion; fetching new account data was not validated in that run. The Playwright adapter was tested entering a query and reading results on a public website. Live-site behavior depends on the account, site, and configuration. Actual ticket purchase, payment, calendar integration, and real iPhone push notifications are not implemented.
+Live sources require separate configuration and are not used by the mock console. From `backend/`, run `uv run python -m mindy.live setup` to configure sources and map people, then run `uv run python -m mindy.live serve` and connect the iOS Simulator to `http://127.0.0.1:8766`. The Playwright adapter was tested entering a query and reading results on a public website. Real ticket booking and payment have not been implemented or tested. The KakaoTalk connector was checked against the user's own chat through backend ingestion. Previously saved Instagram DMs and stories were checked through ingestion; fetching new account data was not validated in that run. Other accounts and environments need their own setup and verification.
 
 ## Repository
 
@@ -167,10 +204,9 @@ connectors/    Optional KakaoTalk and Instagram collectors
 docs/          Architecture, screenshots, and archived execution records
 ```
 
-Real collected data, credentials, video source files, and intermediate media are excluded.
+Video source files, intermediate media, and personally collected files are excluded.
 
 ## Known limitations
 
-- Model decisions can vary for the same input, and one successful scenario run does not guarantee repeated success.
 - Remote push notifications for a physical iPhone are not implemented. Simulator lock-screen notifications use `simctl push`.
 - The Calendar and People tabs in mock reproduction are demonstration screens. Live mode shows registered people and relationship memory in the People tab, but does not connect a real calendar.

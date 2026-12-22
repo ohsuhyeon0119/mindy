@@ -1,0 +1,28 @@
+{
+  "source_commit": "dd1c580ef0de66b41616777ad1e5020f343aa0ab",
+  "pytest": {
+    "command": ".venv/bin/python -m pytest -q --junitxml=/tmp/mindy-validation-pytest.xml",
+    "directory": "backend",
+    "python": "3.13.14",
+    "version": "pytest 9.2.0",
+    "tests": 56,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "time_seconds": 17.616,
+    "timestamp": "2026-12-22T06:49:03.487792+09:00",
+    "junit_sanitization": "Removed hostname attribute only"
+  },
+  "instagram": {
+    "command": "npm test",
+    "directory": "connectors/instagram",
+    "node": "v26.5.0",
+    "result": "passed",
+    "test_groups": [
+      "reader",
+      "html-export-security",
+      "release-compliance",
+      "package-determinism"
+    ]
+  }
+}

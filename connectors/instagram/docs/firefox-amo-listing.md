@@ -1,5 +1,7 @@
 # Firefox AMO listing: Instagram Chat Downloader & DM Export
 
+English | [한국어](firefox-amo-listing.ko.md)
+
 Copy these values into the **Describe Add-on** form on [addons.mozilla.org](https://addons.mozilla.org).
 
 ## Name

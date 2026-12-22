@@ -1,0 +1,8 @@
+
+> test
+> node tests/reader.test.mjs && node tests/html-export-security.test.mjs && node tests/release-compliance.test.mjs && node tests/package-determinism.test.mjs
+
+reader tests passed
+html-export-security: all assertions passed
+release-compliance: all assertions passed
+package-determinism: chrome=1e90a3d41cec548bc768d35d68678b2d1f2b5358c37cde5d4a7d2084adc5b3f4 firefox=082449a86263c629f1a2c98612eb3507fab2b77701972ad32bdfac88a1399dea
