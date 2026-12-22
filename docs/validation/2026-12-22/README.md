@@ -15,7 +15,7 @@ The rejection is a partial test starting with a prepared proposal. Details remai
 
 ## Key traces
 
-Each JSON is a LangSmith execution tree with nested tool calls. Inputs, tool calls, responses, and errors are retained; only the user's local project path was replaced with `<project>/`. [The index](traces/index.json) includes original LangSmith URLs and run IDs. Those URLs require workspace access.
+Each JSON is a LangSmith execution tree with nested tool calls. Inputs, tool calls, responses, and errors are retained; only the user's local project path was replaced with `<project>/`. [The index](traces/index.json) includes public LangSmith share links and run IDs.
 
 | Case | Trace | Full run |
 | --- | --- | --- |

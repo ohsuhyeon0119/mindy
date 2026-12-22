@@ -66,6 +66,6 @@
 
 시나리오의 기대 조건은 공연 9/9, 안부 4/4, 생일 선물 5/5, 승인 거절 2/2를 통과했다. 원문은 각 실행 기록 및 trace에 남겨 두었다.
 
-[전체 실행 기록 안내](README.ko.md) | [LangSmith 원본 주소 목록](traces/index.json)
+[전체 실행 기록 안내](README.ko.md) | [LangSmith 공개 링크 목록](traces/index.json)
 
-저장소의 JSON은 누구나 볼 수 있지만 LangSmith 원본 주소는 해당 워크스페이스의 열람 권한이 필요하다.
+저장소의 JSON과 LangSmith 공개 공유 링크 모두 별도 권한 없이 볼 수 있다.

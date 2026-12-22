@@ -178,16 +178,16 @@ These runs were performed on December 22, 2026, using fictional inputs and real 
 
 | Case | What happened | Trace |
 | --- | --- | --- |
-| Check-in | A friend had not been contacted after an interview result, so Mindy proposed checking in. | [JSON](docs/validation/2026-12-22/traces/checkin_proposal.json) |
-| Already contacted | The user had already asked and congratulated the friend; Mindy did not duplicate the suggestion. | [JSON](docs/validation/2026-12-22/traces/already_contacted_silence.json) |
-| Resolved | A new conversation led Mindy to resolve the existing suggestion. | [JSON](docs/validation/2026-12-22/traces/contact_resolved.json) |
-| Birthday gift | Mindy proposed gifts using a birthday and the friend's interests. | [JSON](docs/validation/2026-12-22/traces/birthday_gift.json) |
-| Approved booking | After approval, Mindy made a simulated concert reservation and calendar entry. | [JSON](docs/validation/2026-12-22/traces/booking_approved.json) |
-| Rejected booking | A rejected exhibition reservation stopped the booking and calendar action. | [JSON](docs/validation/2026-12-22/traces/booking_denied.json) |
+| Check-in | A friend had not been contacted after an interview result, so Mindy proposed checking in. | [JSON](docs/validation/2026-12-22/traces/checkin_proposal.json) · [LangSmith](https://smith.langchain.com/public/e944db65-a74d-4465-b78a-f856aad43c3d/r) |
+| Already contacted | The user had already asked and congratulated the friend; Mindy did not duplicate the suggestion. | [JSON](docs/validation/2026-12-22/traces/already_contacted_silence.json) · [LangSmith](https://smith.langchain.com/public/391e74f1-ab20-45ff-acc6-06bd795c68ad/r) |
+| Resolved | A new conversation led Mindy to resolve the existing suggestion. | [JSON](docs/validation/2026-12-22/traces/contact_resolved.json) · [LangSmith](https://smith.langchain.com/public/5f9d1dfe-e691-4740-896d-76e212c4c346/r) |
+| Birthday gift | Mindy proposed gifts using a birthday and the friend's interests. | [JSON](docs/validation/2026-12-22/traces/birthday_gift.json) · [LangSmith](https://smith.langchain.com/public/83d86452-a839-4fb3-a0b7-edcafa13b485/r) |
+| Approved booking | After approval, Mindy made a simulated concert reservation and calendar entry. | [JSON](docs/validation/2026-12-22/traces/booking_approved.json) · [LangSmith](https://smith.langchain.com/public/c4f2d9cc-45b0-4900-b53c-a311b1290731/r) |
+| Rejected booking | A rejected exhibition reservation stopped the booking and calendar action. | [JSON](docs/validation/2026-12-22/traces/booking_denied.json) · [LangSmith](https://smith.langchain.com/public/f1c586fa-05ea-492b-93d5-a66ac14ec87f/r) |
 
 [Evaluation of key runs](docs/validation/2026-12-22/evaluation.md) | [Validation index and scenario reports](docs/validation/2026-12-22/README.md) | [Simulator run and screenshots](docs/validation/2026-12-22/README.md#ios-simulator-reproduction) | [LangSmith trace index](docs/validation/2026-12-22/traces/index.json)
 
-The original LangSmith URLs require workspace access. The rejection case starts from a prepared proposal and tests the approval boundary; it is not a full end-to-end exhibition scenario.
+The LangSmith links are public share links, and the same traces are archived as JSON in the repository. The rejection case starts from a prepared proposal and tests the approval boundary; it is not a full end-to-end exhibition scenario.
 
 ## Optional live sources
 

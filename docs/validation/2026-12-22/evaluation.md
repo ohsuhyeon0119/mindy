@@ -66,6 +66,6 @@ Starting from a prepared fictional exhibition proposal, the user requested a boo
 
 The checks passed 9/9 for the concert, 4/4 for the check-in, 5/5 for the birthday gift, and 2/2 for the rejection. The original reports and traces retain the details.
 
-[Execution record index](README.md) | [Original LangSmith URLs](traces/index.json)
+[Execution record index](README.md) | [Public LangSmith links](traces/index.json)
 
-The JSON files in the repository are public; the original LangSmith URLs require workspace access.
+Both the JSON files in the repository and the LangSmith share links are public.

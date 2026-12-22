@@ -178,16 +178,16 @@ Deep Agents는 기억과 대화 원문을 확인하고 필요한 자료를 조�
 
 | 사례 | 입력과 결과 | 실행 trace |
 | --- | --- | --- |
-| 안부 제안 | 면접 결과 발표 후 연락이 없어 안부를 제안 | [JSON](docs/validation/2026-12-22/traces/checkin_proposal.json) |
-| 중복 제안 방지 | 이미 결과를 묻고 축하한 상대에게 중복 제안하지 않음 | [JSON](docs/validation/2026-12-22/traces/already_contacted_silence.json) |
-| 연락 후 정리 | 새 대화를 확인하고 열린 제안을 해결 처리 | [JSON](docs/validation/2026-12-22/traces/contact_resolved.json) |
-| 생일 선물 | 생일과 관심사를 바탕으로 선물 후보 제안 | [JSON](docs/validation/2026-12-22/traces/birthday_gift.json) |
-| 승인 후 예약 | 공연 예매 승인 후 가상 예약과 일정 등록 | [JSON](docs/validation/2026-12-22/traces/booking_approved.json) |
-| 승인 거절 | 전시 예약 승인을 거절해 예약과 일정 등록을 진행하지 않음 | [JSON](docs/validation/2026-12-22/traces/booking_denied.json) |
+| 안부 제안 | 면접 결과 발표 후 연락이 없어 안부를 제안 | [JSON](docs/validation/2026-12-22/traces/checkin_proposal.json) · [LangSmith](https://smith.langchain.com/public/e944db65-a74d-4465-b78a-f856aad43c3d/r) |
+| 중복 제안 방지 | 이미 결과를 묻고 축하한 상대에게 중복 제안하지 않음 | [JSON](docs/validation/2026-12-22/traces/already_contacted_silence.json) · [LangSmith](https://smith.langchain.com/public/391e74f1-ab20-45ff-acc6-06bd795c68ad/r) |
+| 연락 후 정리 | 새 대화를 확인하고 열린 제안을 해결 처리 | [JSON](docs/validation/2026-12-22/traces/contact_resolved.json) · [LangSmith](https://smith.langchain.com/public/5f9d1dfe-e691-4740-896d-76e212c4c346/r) |
+| 생일 선물 | 생일과 관심사를 바탕으로 선물 후보 제안 | [JSON](docs/validation/2026-12-22/traces/birthday_gift.json) · [LangSmith](https://smith.langchain.com/public/83d86452-a839-4fb3-a0b7-edcafa13b485/r) |
+| 승인 후 예약 | 공연 예매 승인 후 가상 예약과 일정 등록 | [JSON](docs/validation/2026-12-22/traces/booking_approved.json) · [LangSmith](https://smith.langchain.com/public/c4f2d9cc-45b0-4900-b53c-a311b1290731/r) |
+| 승인 거절 | 전시 예약 승인을 거절해 예약과 일정 등록을 진행하지 않음 | [JSON](docs/validation/2026-12-22/traces/booking_denied.json) · [LangSmith](https://smith.langchain.com/public/f1c586fa-05ea-492b-93d5-a66ac14ec87f/r) |
 
 [핵심 실행 기록 평가](docs/validation/2026-12-22/evaluation.ko.md) | [시나리오별 실행 보고서와 검증 범위](docs/validation/2026-12-22/README.ko.md) | [시뮬레이터 실행과 화면](docs/validation/2026-12-22/README.ko.md#ios-simulator-재현) | [LangSmith trace 목록](docs/validation/2026-12-22/traces/index.json)
 
-LangSmith 원본 링크에는 해당 워크스페이스의 열람 권한이 필요하지만, 저장소의 JSON은 별도 권한 없이 읽을 수 있다. 승인 거절 사례는 준비된 제안에서 시작해 승인 단계를 확인한 부분 검증이다.
+LangSmith 링크는 공개 공유 링크이며, 같은 내용의 JSON을 저장소에도 보관했다. 승인 거절 사례는 준비된 제안에서 시작해 승인 단계를 확인한 부분 검증이다.
 
 ## 선택 사항: 실제 데이터 연동
 
