@@ -15,7 +15,7 @@ from mindy.services import Services, build_services
 
 
 def load_env(cfg: Config) -> None:
-    """키는 상위 폴더의 .env 에서 읽는다. 저장소에는 넣지 않는다."""
+    """키는 backend 또는 저장소 루트의 .env 에서 읽는다. 저장소에는 넣지 않는다."""
     for env in (cfg.root / ".env", cfg.root.parent / ".env"):
         if env.exists():
             v = dotenv_values(env)

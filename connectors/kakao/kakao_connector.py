@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Thoughtful 카카오톡 커넥터 — 읽기 전용 강제 게이트웨이.
+"""Mindy 카카오톡 커넥터 — 읽기 전용 강제 게이트웨이.
 
 agent-kakao(https://github.com/seunggabi/agent-kakao, MIT)를 감싼다.
 이 래퍼를 통하지 않으면 에이전트는 카카오톡에 접근하지 못하게 한다.
@@ -246,7 +246,7 @@ def verify() -> int:
     return 0 if ok else 1
 
 
-USAGE = f"""Thoughtful 카카오톡 커넥터 (읽기 전용 강제)
+USAGE = f"""Mindy 카카오톡 커넥터 (읽기 전용 강제)
 
   verify                     강제 상태 증명(아무것도 전송 안 함)
   allow-room <별칭> "<제목>"  사람이 방을 읽기 전용으로 허용목록에 추가

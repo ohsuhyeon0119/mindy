@@ -29,8 +29,6 @@ Mindy는 관계의 맥락에서 필요한 행동의 순간을 발견하고, 사�
 
 LangChain Personal Agent Hackathon 참가작이며 팀명은 지구최강에이전트다.
 
-시연 영상: <!-- YouTube 링크를 여기에 추가 -->
-
 ## 어떤 문제를 푸는가
 
 가까운 사람이 지나가듯 말한 관심사나 중요한 일을 기억하고 싶어도 모든 대화와 일정을 일일이 확인하기는 어렵다. 기억하더라도 언제 다시 말을 꺼내고 무엇을 준비해야 할지 막막할 수 있다.
@@ -95,7 +93,7 @@ git clone https://github.com/ohsuhyeon0119/mindy.git
 cd mindy
 ```
 
-1. 저장소 루트의 `.env`에 자신의 키를 설정한다. 파일을 공유하거나 저장소에 올리지 않는다.
+1. 저장소 루트의 `.env`에 자신의 키를 설정한다. `OPENAI_API_KEY`, `LANGSMITH_API_KEY`라는 이름도 인식한다. 파일을 공유하거나 저장소에 올리지 않는다.
 
    ```dotenv
    OPEN_API_KEY=여기에_본인의_OpenAI_API_키
@@ -121,9 +119,10 @@ cd mindy
 .venv/bin/python -m mindy.harness.run scenarios/date_course.yaml
 .venv/bin/python -m mindy.harness.run scenarios/birthday_gift.yaml
 .venv/bin/python -m mindy.harness.run scenarios/result_checkin.yaml
+.venv/bin/python -m mindy.harness.run tests/scenarios/approval_denied.yaml
 ```
 
-입력과 도구 호출, 판단, 기대 조건의 결과는 `backend/data/runs/<시나리오>/report.md`에 생성된다. 같은 시나리오를 다시 시작하면 해당 실행 폴더가 초기화되므로 보관할 결과는 미리 복사한다. 같은 시나리오를 동시에 실행하지 않는다. 시나리오별 단계와 검증 조건은 [시나리오 안내](backend/scenarios/README.ko.md)에 있다.
+입력과 도구 호출, 판단, 기대 조건의 결과는 `backend/data/runs/<시나리오>/report.md`에 생성된다. 승인 거절 시나리오의 폴더 이름은 `audit_exhibition_denied`다. 같은 시나리오를 다시 시작하면 해당 실행 폴더가 초기화되므로 보관할 결과는 미리 복사한다. 같은 시나리오를 동시에 실행하지 않는다. 시나리오별 단계와 검증 조건은 [시나리오 안내](backend/scenarios/README.ko.md)에 있다.
 
 ### iOS 앱에서 단계별로 확인하기
 
@@ -201,10 +200,10 @@ LangSmith 링크는 공개 공유 링크이며, 같은 내용의 JSON을 저장�
 backend/       에이전트, 설정, mock 시나리오와 검증 테스트
 ios/           Mindy와 MockTalk, MockGram iOS 앱
 connectors/    선택형 카카오톡 및 Instagram 수집 커넥터
-docs/          아키텍처, 앱 화면과 보관된 실행 기록
+docs/          아키텍처, 앱 화면, 보관된 실행 기록, 제출 보고서와 시연 영상
 ```
 
-영상 원본과 중간 산출물, 개인 수집 파일은 이 저장소에 포함하지 않는다.
+제출 보고서와 시연 영상은 [docs/submission](docs/submission/)에 있다. 영상 편집 원본과 중간 산출물, 개인 수집 파일은 이 저장소에 포함하지 않는다.
 
 ## 알려진 한계
 

@@ -12,7 +12,7 @@ uv sync                       # Python 3.13, 의존성 설치
 .venv/bin/python -m mindy.harness.run scenarios/date_course.yaml
 ```
 
-API 키는 저장소 밖의 `../.env` 에서 읽습니다(`OPEN_API_KEY`, 추적을 쓰면 `LANG_API_KEY`). 시나리오 결과는 `data/runs/<이름>/report.md` 에 남고, 실행할 때마다 그 폴더를 비우고 시작합니다.
+API 키는 저장소 루트의 `../.env` 에서 읽습니다(`OPEN_API_KEY`, 추적을 쓰면 `LANG_API_KEY`). 시나리오 결과는 `data/runs/<이름>/report.md` 에 남고, 실행할 때마다 그 폴더를 비우고 시작합니다.
 
 ## 시나리오
 

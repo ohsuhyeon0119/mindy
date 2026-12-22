@@ -29,8 +29,6 @@ Mindy is a personal agent that finds moments to act in the context of a relation
 
 Mindy was built by team 지구최강에이전트 for the LangChain Personal Agent Hackathon.
 
-Demo video: <!-- Add YouTube URL here -->
-
 ## The problem
 
 It is difficult to keep track of every conversation and date, even when you want to remember a loved one's passing interests or important events. And even when you remember, you may still be unsure when to bring something up or what to prepare.
@@ -95,7 +93,7 @@ git clone https://github.com/ohsuhyeon0119/mindy.git
 cd mindy
 ```
 
-Create a `.env` file in the repository root. Do not share it or commit it to the repository.
+Create a `.env` file in the repository root. The names `OPENAI_API_KEY` and `LANGSMITH_API_KEY` are also recognized. Do not share it or commit it to the repository.
 
 ```dotenv
 OPEN_API_KEY=your_openai_api_key
@@ -121,9 +119,10 @@ From `backend/`, run one scenario at a time. Each command calls the model:
 .venv/bin/python -m mindy.harness.run scenarios/date_course.yaml
 .venv/bin/python -m mindy.harness.run scenarios/birthday_gift.yaml
 .venv/bin/python -m mindy.harness.run scenarios/result_checkin.yaml
+.venv/bin/python -m mindy.harness.run tests/scenarios/approval_denied.yaml
 ```
 
-The runner writes its report to `backend/data/runs/<scenario>/report.md`, including inputs, events, tool calls, decisions, and checks. A rerun clears that scenario's output directory, so copy any results you want to keep first. Do not run two instances of the same scenario simultaneously. See the [scenario guide](backend/scenarios/README.md) for inputs and checks.
+The runner writes its report to `backend/data/runs/<scenario>/report.md`, including inputs, events, tool calls, decisions, and checks. The rejection scenario writes to the `audit_exhibition_denied` folder. A rerun clears that scenario's output directory, so copy any results you want to keep first. Do not run two instances of the same scenario simultaneously. See the [scenario guide](backend/scenarios/README.md) for inputs and checks.
 
 ### Explore the iOS app
 
@@ -201,10 +200,10 @@ Live sources require separate configuration and are not used by the mock console
 backend/       Agents, adapters, configuration, scenarios, and tests
 ios/           Mindy, MockTalk, and MockGram iOS projects
 connectors/    Optional KakaoTalk and Instagram collectors
-docs/          Architecture, screenshots, and archived execution records
+docs/          Architecture, screenshots, archived execution records, the submission report, and the demo video
 ```
 
-Video source files, intermediate media, and personally collected files are excluded.
+The submission report and demo video are in [docs/submission](docs/submission/). Video editing sources, intermediate media, and personally collected files are excluded.
 
 ## Known limitations
 
